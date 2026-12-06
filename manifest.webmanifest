@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "DİL-KOÇ – Başarı Senin Elinde!",
+  "short_name": "DİL-KOÇ",
+  "description": "Ortaokul öğrencileri için ders, hedef ve çalışma planı uygulaması.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#063c9c",
+  "theme_color": "#063c9c",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
