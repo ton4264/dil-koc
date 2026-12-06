@@ -1,55 +1,199 @@
-"><button class="filter active" onclick="filterSubjects('Tümü',this)">Tüm Dersler</button><button class="filter" onclick="filterSubjects('Türkçe',this)">Türkçe</button><button class="filter" onclick="filterSubjects('Matematik',this)">Matematik</button><button class="filter" onclick="filterSubjects('Fen Bilimleri',this)">Fen</button><button class="filter" onclick="filterSubjects('Sosyal Bilgiler',this)">Sosyal</button></div>
- <div id="allSubjects"></div>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6757e8">
+<title>DİL-KOÇ | Akıllı Öğrenci Koçu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5ff;color:#24233b}
+header{background:linear-gradient(135deg,#6555e9,#a15de8);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{padding:16px;max-width:700px;margin:auto}
+.card{background:white;padding:17px;border-radius:17px;margin:13px 0;box-shadow:0 3px 12px #25205a12}
+h2{font-size:20px}
+button{border:0;border-radius:12px;padding:13px;background:#6858e8;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:active{opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subject{padding:16px 8px;text-align:center;background:#f0edff;color:#4237a7;border-radius:14px;font-weight:bold;cursor:pointer}
+.subject span{display:block;font-size:27px;margin-bottom:8px}
+.progress{height:12px;background:#e9e8f3;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#43c99b;width:0%}
+.small{color:#777;font-size:13px}
+.option{display:block;width:100%;margin:9px 0;background:#f0edff;color:#333;text-align:left}
+.hidden{display:none}
+#feedback{font-weight:bold;margin:12px 0}
+nav{display:flex;justify-content:space-around;background:white;padding:13px;position:sticky;bottom:0}
+nav button{padding:10px;background:#eeeaff;color:#5144b8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚀 DİL-KOÇ</h1>
+<p>Akıllı Öğrenci Koçun • LGS'ye birlikte hazırlanıyoruz!</p>
+</header>
+
+<main>
+<section id="home">
+<div class="card">
+<h2>Merhaba Şampiyon! 🌟</h2>
+<p>Bugün kendin için bir adım atmaya hazır mısın?</p>
+<p>Çözdüğün sorular: <b id="total">0</b></p>
+<div class="progress"><div id="bar"></div></div>
+<p class="small" id="percent">%0 başarı hedefi</p>
+</div>
+
+<div class="card">
+<h2>📚 Derslerim</h2>
+<div class="grid" id="subjects"></div>
+</div>
+
+<div class="card">
+<h2>🎯 Günlük Hedefim</h2>
+<p>Günlük 20 soru çöz!</p>
+<button onclick="startTest()">Teste Başla</button>
+</div>
 </section>
-<section id="plan" class="page">
- <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>🗓️ Akıllı Çalışma Planım</h2></div>
- <div class="card"><div class="week" id="week"></div><div id="tasks">
- <div class="task"><span class="check off">✓</span><label>Matematik – Günün konusu<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
- <div class="task"><span class="check off">✓</span><label>Türkçe – Paragraf<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
- <div class="task"><span class="check off">✓</span><label>Fen – Madde ve Özellikleri<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
- <div class="task"><span class="check off">✓</span><label>Deneme Sınavı<small>40 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
- </div><div class="notice"><span>⭐</span><div id="taskMessage">Bugünkü görevlerinden birini tamamlayarak başla!</div></div><div class="count" id="taskCount">Tamamlanan görev: 0 / 4</div></div>
+
+<section id="lesson" class="hidden">
+<div class="card">
+<button onclick="goHome()">← Ana Sayfa</button>
+<h2 id="lessonTitle">Ders</h2>
+<div id="topics"></div>
+</div>
 </section>
-<section id="stats" class="page">
- <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>📈 Deneme Analizi</h2></div>
- <div class="card"><h3>📊 Deneme sonuçların</h3><p>Henüz deneme sonucu eklenmedi. Gerçek sonuçlarını girdiğinde netlerini ve ders bazlı gelişimini burada takip edeceksin.</p><p class="muted">Bu sürümde örnek başarı yüzdeleri gösterilmez; böylece gerçek olmayan sonuçlar başarı verisi gibi görünmez.</p><button class="primary" onclick="showPage('lessons')">Derslerime git</button></div>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<button onclick="goHome()">← Çıkış</button>
+<h2 id="questionTitle">Soru</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="next" class="hidden" onclick="nextQuestion()">Sonraki Soru →</button>
+</div>
 </section>
-<section id="coach" class="page">
- <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>🤖 Yapay Zekâ Koçum</h2></div>
- <div class="card"><div class="hello" style="margin:0 0 10px"><div class="mascot" style="width:76px;height:82px;font-size:52px">🧑🏻‍🎓</div><b>Koçun DİL burada! 🌟</b></div><p class="muted">Ön izleme modu: Bu sohbet henüz gerçek yapay zekâya bağlı değil. Şimdilik örnek yönlendirmeler sunar.</p><div class="chatbox" id="chat"><div class="bubble bot">Merhaba şampiyon! 💪 Hangi derste destek istersin? Birlikte çalışma planı yapabiliriz.</div></div><div class="chatrow"><input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()" aria-label="Gönder">➤</button></div></div>
+
+<section id="stats" class="hidden">
+<div class="card">
+<h2>🏆 Başarı Takibim</h2>
+<p>Toplam çözülen soru: <b id="statTotal">0</b></p>
+<p>Doğru cevap: <b id="statCorrect">0</b></p>
+<p>Başarı oranı: <b id="statRate">%0</b></p>
+<button onclick="goHome()">Ana Sayfa</button>
+</div>
 </section>
 </main>
-<nav class="nav">
- <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Ana Sayfa</button>
- <button data-page="plan" onclick="showPage('plan')"><span>🎯</span>Hedefler</button>
- <button data-page="lessons" onclick="showPage('lessons')"><span>📚</span>Dersler</button>
- <button data-page="stats" onclick="showPage('stats')"><span>📊</span>Analiz</button>
- <button data-page="coach" onclick="showPage('coach')"><span>🧠</span>Koçum</button>
+
+<nav>
+<button onclick="goHome()">🏠 Ana Sayfa</button>
+<button onclick="showStats()">🏆 Başarılarım</button>
+<button onclick="showSubjects()">📚 Dersler</button>
 </nav>
-</div>
-<script>
-const subjects=[['📖','Türkçe',0,'#ff526c'],['🧮','Matematik',0,'#0878ed'],['🧪','Fen Bilimleri',0,'#28b94e'],['🏛️','T.C. İnkılap Tarihi',0,'#ff8b18'],['🕌','Din Kültürü',0,'#9b48ef'],['🇬🇧','İngilizce',0,'#08b9d4'],['🌍','Sosyal Bilgiler',0,'#e18a22']];
-const STORE='dilkoc-mvp-v2';
-let state={date:new Date().toISOString().slice(0,10),questions:0,goal:100,tasks:[false,false,false,false]};
-function loadState(){try{const v=JSON.parse(localStorage.getItem(STORE)||'null');if(v&&v.date===state.date)state={...state,...v};}catch(e){}}
-function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
-function subjectHTML(list=subjects){return list.map(s=>`<div class="subject-row"><div class="subject-ico" style="background:${s[3]}20">${s[0]}</div><div class="subject-info"><b>${s[1]}</b><div class="mini"><i style="width:${s[2]}%;background:${s[3]}"></i></div></div><span class="pct">${s[2]?'%'+s[2]:'Yeni'}</span></div>`).join('')}
-function renderSubjects(){document.getElementById('previewSubjects').innerHTML=subjectHTML();renderLessonList(subjects)}
-function renderLessonList(list){document.getElementById('allSubjects').innerHTML=list.map(s=>`<div class="subject-card" style="background:linear-gradient(110deg,${s[3]},${s[3]}cc)"><span class="bigico">${s[0]}</span><div><b>${s[1]}</b><strong>Konuları aç</strong></div><span class="arrow">➜</span></div>`).join('')}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-function filterSubjects(name,btn){document.querySelectorAll('#lessons .filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderLessonList(name==='Tümü'?subjects:subjects.filter(s=>s[1]===name||(name==='Sosyal Bilgiler'&&s[1]==='T.C. İnkılap Tarihi')))}
-function renderTasks(){const inputs=[...document.querySelectorAll('#tasks input')];inputs.forEach((el,i)=>{el.checked=!!state.tasks[i];el.closest('.task').querySelector('.check').classList.toggle('off',!el.checked)});const n=state.tasks.filter(Boolean).length;document.getElementById('taskCount').textContent=`Tamamlanan görev: ${n} / ${inputs.length}`;document.getElementById('taskMessage').textContent=n===inputs.length?'Tüm görevlerini tamamladın! Muhteşemsin! 🎉':`Bugün ${n} görevini tamamladın. Bir sonraki küçük adımını seç!`}
-function updateTasks(){state.tasks=[...document.querySelectorAll('#tasks input')].map(x=>x.checked);saveState();renderTasks()}
-function renderGoal(){const pct=Math.min(100,Math.round(state.questions/state.goal*100));document.getElementById('goalNum').innerHTML=`${state.questions} / ${state.goal} <em>Soru</em>`;document.getElementById('goalBar').style.width=pct+'%';document.getElementById('goalPercent').textContent='%'+pct;document.getElementById('questionCount').textContent=state.questions}
-function changeQuestions(n){state.questions=Math.max(0,state.questions+n);saveState();renderGoal()}
-function sendChat(){const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;const chat=document.getElementById('chat');const mine=document.createElement('div');mine.className='bubble me';mine.textContent=v;chat.appendChild(mine);let a='Önce küçük bir hedef belirleyelim: 20 dakika çalış, ardından 5 dakika mola ver. Hangi dersle başlayacağını seçebilirsin.';if(/matematik|geometri/i.test(v))a='Matematikte hangi konuda zorlanıyorsun? Problemler, geometri, çarpanlar veya cebirden birini seçelim.';else if(/motivasyon|yoruldum/i.test(v))a='Yorulmak normal. Bugün yalnızca 10 dakikalık bir çalışma hedefi koyalım. Başlamak büyük adımdır! 🌈';else if(/program|plan/i.test(v))a='Örnek plan: 20 dakika Matematik, 20 dakika Türkçe, 20 dakika Fen ve aralarda kısa molalar. Programını sınıfına ve ihtiyaçlarına göre kişiselleştireceğiz.';const bot=document.createElement('div');bot.className='bubble bot';bot.textContent=a;chat.appendChild(bot);input.value='';chat.scrollTop=chat.scrollHeight}
-const days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];const now=new Date();const monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));document.getElementById('week').innerHTML=days.map((d,i)=>{const dt=new Date(monday);dt.setDate(monday.getDate()+i);return `<div class="day">${d}<button class="${dt.toDateString()===now.toDateString()?'active':''}" type="button">${dt.getDate()}</button></div>`}).join('');
-loadState();renderSubjects();renderTasks();renderGoal();
-</script>
 
 <script>
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
-</script>
+const dersler=[
+{ad:"Türkçe",ikon:"📖",konular:["Sözcükte Anlam","Cümlede Anlam","Paragraf","Fiilimsiler","Yazım Kuralları","Noktalama İşaretleri","Sözel Mantık"]},
+{ad:"Matematik",ikon:"➗",konular:["Doğal Sayılar","Çarpanlar ve Katlar","Üslü İfadeler","Kareköklü İfadeler","Cebirsel İfadeler","Denklemler","Olasılık"]},
+{ad:"Fen Bilimleri",ikon:"🔬",konular:["Mevsimler ve İklim","DNA ve Genetik Kod","Basınç","Madde ve Endüstri","Enerji Dönüşümleri"]},
+{ad:"İnkılap Tarihi",ikon:"🇹🇷",konular:["Bir Kahraman Doğuyor","Millî Uyanış","Millî Bir Destan","Atatürkçülük"]},
+{ad:"İngilizce",ikon:"🌍",konular:["Friendship","Teen Life","In the Kitchen","On the Phone","The Internet"]},
+{ad:"Din Kültürü",ikon:"🌙",konular:["Kader ve Kaza","Zekât ve Sadaka","Din ve Hayat","Hz. Muhammed"]}
+];
 
+const sorular=[
+{ders:"Türkçe",konu:"Sözcükte Anlam",soru:"'Bu işte onun da parmağı var.' cümlesinde hangi anlam kullanılmıştır?",sec:["Gerçek anlam","Mecaz anlam","Terim anlam","Eş anlam"],dogru:1},
+{ders:"Matematik",konu:"Doğal Sayılar",soru:"12 × 8 işleminin sonucu kaçtır?",sec:["86","92","96","108"],dogru:2},
+{ders:"Fen Bilimleri",konu:"Mevsimler ve İklim",soru:"Mevsimlerin oluşmasının temel nedeni nedir?",sec:["Ay'ın hareketi","Dünya'nın eksen eğikliği ve dolanma hareketi","Güneş'in dönmesi","Dünya'nın kendi etrafında dönmesi"],dogru:1},
+{ders:"İnkılap Tarihi",konu:"Millî Uyanış",soru:"Kurtuluş Savaşı'nın hazırlık dönemini başlatan genelge hangisidir?",sec:["Havza Genelgesi","Amasya Genelgesi","Misakımillî","Lozan Antlaşması"],dogru:1},
+{ders:"İngilizce",konu:"Friendship",soru:"'Honest' kelimesinin Türkçe karşılığı nedir?",sec:["Dürüst","Tembel","Üzgün","Kızgın"],dogru:0},
+{ders:"Din Kültürü",konu:"Zekât ve Sadaka",soru:"İslam'da ihtiyaç sahiplerine verilmesi gereken malî ibadet hangisidir?",sec:["Namaz","Oruç","Zekât","Hac"],dogru:2}
+];
+
+let toplam=Number(localStorage.getItem("toplam")||0);
+let dogru=Number(localStorage.getItem("dogru")||0);
+let soruIndex=0;
+let cevaplandi=false;
+
+function kaydet(){
+localStorage.setItem("toplam",toplam);
+localStorage.setItem("dogru",dogru);
+guncelle();
+}
+function guncelle(){
+document.getElementById("total").textContent=toplam;
+document.getElementById("bar").style.width=Math.min(toplam/20*100,100)+"%";
+document.getElementById("percent").textContent="%"+Math.min(Math.round(toplam/20*100),100)+" günlük hedef";
+}
+function hideAll(){
+["home","lesson","quiz","stats"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");guncelle();}
+function showSubjects(){goHome();document.getElementById("subjects").scrollIntoView({behavior:"smooth"});}
+function showStats(){
+hideAll();
+document.getElementById("stats").classList.remove("hidden");
+document.getElementById("statTotal").textContent=toplam;
+document.getElementById("statCorrect").textContent=dogru;
+document.getElementById("statRate").textContent="%"+(toplam?Math.round(dogru/toplam*100):0);
+}
+function dersleriYukle(){
+document.getElementById("subjects").innerHTML=dersler.map((d,i)=>`<div class="subject" onclick="openLesson(${i})"><span>${d.ikon}</span>${d.ad}</div>`).join("");
+}
+function openLesson(i){
+hideAll();
+document.getElementById("lesson").classList.remove("hidden");
+let d=dersler[i];
+document.getElementById("lessonTitle").textContent=d.ikon+" "+d.ad;
+document.getElementById("topics").innerHTML=d.konular.map(k=>`<div class="card"><b>${k}</b><p class="small">Konu çalışması ve test soruları</p><button onclick="startTest('${d.ad}')">Teste Başla</button></div>`).join("");
+}
+function startTest(ders){
+soruIndex=0;
+window.aktifSorular=ders?sorular.filter(s=>s.ders===ders):sorular;
+if(!window.aktifSorular.length){alert("Bu dersin yeni soruları hazırlanıyor.");return;}
+hideAll();
+document.getElementById("quiz").classList.remove("hidden");
+loadQuestion();
+}
+function loadQuestion(){
+cevaplandi=false;
+let s=window.aktifSorular[soruIndex];
+document.getElementById("questionTitle").textContent="Soru "+(soruIndex+1)+" / "+window.aktifSorular.length;
+document.getElementById("question").textContent=s.soru;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+document.getElementById("answers").innerHTML=s.sec.map((a,i)=>`<button class="option" onclick="checkAnswer(${i})">${"ABCD"[i]}) ${a}</button>`).join("");
+}
+function checkAnswer(i){
+if(cevaplandi)return;
+cevaplandi=true;
+toplam++;
+let s=window.aktifSorular[soruIndex];
+if(i===s.dogru){
+dogru++;
+document.getElementById("feedback").textContent="🎉 Harika! Doğru cevap!";
+}else{
+document.getElementById("feedback").textContent="💪 Doğru cevap: "+s.sec[s.dogru];
+}
+kaydet();
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){
+soruIndex++;
+if(soruIndex>=window.aktifSorular.length){
+alert("Tebrikler! Test tamamlandı.");
+goHome();
+return;
+}
+loadQuestion();
+}
+dersleriYukle();
+guncelle();
+</script>
 </body>
 </html>
