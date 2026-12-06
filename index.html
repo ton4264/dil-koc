@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063c9c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<title>DİL-KOÇ | Başarı Senin Elinde!</title>
+<style>
+:root{--navy:#073b96;--blue:#087cf0;--cyan:#14c9ef;--ink:#102c70;--muted:#66779e;--line:#e5eaff;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,#1268d8 0,#062d80 55%,#041e5e 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:linear-gradient(180deg,#0874d9 0,#e9f2ff 36%,#f5f7ff 100%);position:relative;padding-bottom:92px;overflow:hidden;box-shadow:0 0 45px #00194c66}
+header{position:relative;color:#fff;padding:22px 20px 20px;background:linear-gradient(145deg,#052d83 0%,#0758c8 52%,#12bce9 100%);border-radius:0 0 34px 34px;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none}header:before{width:240px;height:240px;background:#22d5ff20;right:-95px;top:55px}header:after{width:130px;height:130px;background:#fff1;left:-65px;top:145px}
+.top,.brand,.hello,.hero-row,.goal-head,.section-title,.tile,.subject-row,.nav button{display:flex;align-items:center}.top{justify-content:space-between;position:relative;z-index:1}.brand{gap:8px;font-weight:950;font-size:29px;letter-spacing:-1px;text-shadow:0 3px 8px #001c65}.cap{font-size:36px;filter:drop-shadow(0 4px 3px #00194c66)}.brand small{display:block;font-size:12px;letter-spacing:.2px;font-weight:700;margin-top:0;color:#fff4b4}.bell{border:0;background:#ffffff20;color:#fff;border-radius:15px;width:42px;height:42px;font-size:22px}
+.hello{position:relative;z-index:1;gap:12px;margin:20px 0 14px}.mascot{width:100px;height:112px;border-radius:48% 48% 36% 36%;display:grid;place-items:center;font-size:74px;background:linear-gradient(145deg,#ffe0bd,#ffad73);border:4px solid #fff;box-shadow:0 8px 16px #002c8055;flex:none}.speech{background:#fff;color:#112b6a;border-radius:22px 22px 22px 5px;padding:14px 15px;font-size:17px;font-weight:850;line-height:1.3;box-shadow:0 7px 16px #002c8030;flex:1}.speech small{display:block;color:#4261a0;font-size:12px;font-weight:650;margin-top:5px}
+.goal{position:relative;z-index:1;background:#fff;color:var(--ink);border-radius:24px;padding:17px 18px;box-shadow:0 8px 22px #002d7840}.goal-head{justify-content:space-between;gap:8px;font-weight:850}.goal-left{display:flex;align-items:center;gap:10px}.target{font-size:37px}.goal-label{font-size:17px}.goal-number{font-size:25px;font-weight:950;color:#14377e;white-space:nowrap}.goal-number em{font-style:normal;color:#673ce5;font-size:16px}.bar{height:13px;background:#dce4ff;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;width:60%;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff6500,#ffb000)}.goal-foot{display:flex;justify-content:space-between;font-size:12px;color:#63739c;margin-top:6px}
+main{padding:18px 17px}.page{display:none}.page.active{display:block}.section-title{justify-content:space-between;margin:6px 2px 13px}.section-title h2{font-size:20px;margin:0;font-weight:900;color:#122e76}.section-title span{font-size:21px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{border:0;border-radius:23px;min-height:145px;padding:16px 14px;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff;text-align:left;box-shadow:0 7px 0 #092e7b22,0 10px 18px #183c8730;cursor:pointer;position:relative;overflow:hidden}.tile:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ffffff18;right:-32px;top:-35px}.tile .ico{font-size:38px;margin-bottom:8px;filter:drop-shadow(0 3px 3px #002b6b55)}.tile b{font-size:17px;line-height:1.15}.tile small{font-size:13px;margin-top:5px;font-weight:650}.blue{background:linear-gradient(140deg,#0878ff,#0750d2)}.orange{background:linear-gradient(140deg,#ff9d00,#ff5a08)}.purple{background:linear-gradient(140deg,#bd42f6,#6735e8)}.teal{background:linear-gradient(140deg,#19d7b2,#009e9c)}
+.card{background:#fff;border:1px solid #e5eaff;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 5px 17px #1b438b12}.motivation{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#073b99,#075bd1);color:#fff;border:0}.motivation .cup{font-size:43px}.motivation b{font-size:16px}.motivation p{margin:4px 0 0;font-size:15px;font-weight:800;font-style:italic}.star{margin-left:auto;font-size:30px;color:#ffd33d}
+.subject-row{gap:10px;margin:11px 0}.subject-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none}.subject-info{flex:1;min-width:0}.subject-info b{font-size:14px}.mini{height:7px;border-radius:9px;background:#e9edff;margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;border-radius:9px}.pct{font-weight:900;font-size:14px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);height:79px;padding:7px 4px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid #dce5ff;box-shadow:0 -5px 20px #173e8b16;z-index:10}.nav button{border:0;background:none;flex-direction:column;justify-content:center;gap:3px;color:#64749e;font-size:11px;font-weight:800;min-width:58px;cursor:pointer}.nav button span{font-size:24px}.nav button.active{color:#075ee5}
+.back{border:0;background:#e8efff;color:#075bd5;border-radius:12px;padding:10px 13px;font-weight:850;margin:0 0 12px}.task{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:22px;height:22px;accent-color:#08b9ad;flex:none}.task label{font-size:15px;font-weight:800;flex:1}.task small{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:600}.count{font-size:13px;color:#53658f;margin-top:10px;font-weight:750}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.filter{border:0;border-radius:30px;background:#e9efff;color:#27427d;padding:9px 13px;font-size:12px;font-weight:800;white-space:nowrap}.filter.active{background:#fff;box-shadow:0 2px 9px #174a9c22;color:#075bd5}
+.subject-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;color:#fff;margin:9px 0;box-shadow:0 4px 9px #0b32752a}.subject-card .bigico{font-size:33px}.subject-card div:nth-child(2){flex:1}.subject-card b{font-size:15px}.subject-card strong{display:block;font-size:21px}.subject-card .arrow{font-size:25px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 17px}.day{text-align:center;font-size:11px;font-weight:750;color:#66749a}.day button{display:block;width:34px;height:34px;border:0;border-radius:50%;margin:7px auto 0;background:#e9edff;color:#17336f;font-weight:850}.day button.active{background:#075ee5;color:#fff;box-shadow:0 3px 9px #075ee566}
+.check{width:32px;height:32px;border-radius:10px;background:#0eb9b1;color:white;display:grid;place-items:center;font-size:21px;flex:none}.check.off{background:white;border:2px solid #9aabd3;color:transparent}
+.notice{background:linear-gradient(110deg,#fff0b9,#ffe08c);border-radius:17px;padding:13px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:800;color:#73500b;margin-top:14px}.notice span{font-size:30px}
+.analysis-top{display:flex;align-items:center;gap:18px}.ring{width:122px;height:122px;border-radius:50%;background:conic-gradient(#0878e8 0 78%,#ffad00 78% 88%,#e8edff 88%);display:grid;place-items:center;flex:none}.ring:before{content:"%78";width:91px;height:91px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:950;color:#17377e}.metrics{font-size:14px;line-height:2;font-weight:800}.metrics span{color:#0ba98d}.metrics .bad{color:#ef5365}.progress-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:10px 0}.progress-row b{width:85px}.progress-row .mini{flex:1;margin:0;height:8px}.wrong{background:#fff0ed;border-radius:15px;padding:12px;margin-top:15px;font-size:13px;font-weight:800}
+.chatbox{min-height:310px;max-height:48vh;overflow:auto;background:#f3f7ff;border-radius:18px;padding:12px}.bubble{max-width:88%;padding:12px 14px;border-radius:17px;margin:8px 0;font-size:14px;line-height:1.45}.bot{background:white;border:1px solid #e2eaff}.me{background:#d9eaff;margin-left:auto}.chatrow{display:flex;gap:7px;margin-top:10px}.chatrow input{min-width:0;flex:1;border:1px solid #dce5ff;border-radius:24px;padding:13px 15px;background:#fff}.chatrow button{border:0;border-radius:50%;width:46px;background:#0874ed;color:#fff;font-size:20px;font-weight:900}
+.primary{border:0;background:linear-gradient(100deg,#0877ef,#0951d4);color:white;padding:13px 16px;border-radius:25px;font-weight:850;width:100%;cursor:pointer;margin-top:12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+@media(min-width:520px){body{padding:16px 0}.app{border-radius:30px;min-height:calc(100vh - 32px)}.nav{bottom:16px;border-radius:0 0 30px 30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div class="brand"><span class="cap">🎓</span><div>DİL-KOÇ<small>Başarı Senin Elinde!</small></div></div><button class="bell" aria-label="Bildirimler">♧</button></div>
+ <div class="hello"><div class="mascot" aria-hidden="true">🧑🏻‍🎓</div><div class="speech" id="welcomeText">Merhaba şampiyon!<br>Bugün hedefine bir adım daha yaklaşıyorsun!<small>Hazırsan birlikte başlayalım 💪</small></div></div>
+ <div class="goal"><div class="goal-head"><div class="goal-left"><span class="target">🎯</span><span class="goal-label">Günlük Hedefin</span></div><span class="goal-number" id="goalNum">0 / 100 <em>Soru</em></span></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goal-foot"><span>Bugünkü ilerlemen</span><b id="goalPercent">%0</b></div></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="section-title"><h2>Bugün ne yapmak istersin?</h2><span>✨</span></div>
+ <div class="tiles">
+  <button class="tile blue" onclick="showPage('plan')"><span class="ico">🗓️</span><b>Çalışma Planım</b><small>Bugünün Görevleri</small></button>
+  <button class="tile orange" onclick="showPage('coach')"><span class="ico">🧠</span><b>Yapay Zekâ Koçum</b><small>Bana Danış</small></button>
+  <button class="tile purple" onclick="showPage('lessons')"><span class="ico">📖</span><b>Derslerim</b><small>Tüm Konular</small></button>
+  <button class="tile teal" onclick="showPage('stats')"><span class="ico">📊</span><b>Başarı Grafiğim</b><small>Gelişimimi İzle</small></button>
+ </div>
+ <div class="card motivation"><span class="cup">🏆</span><div><b>Haftanın Motivasyonu</b><p>“Pes etmek yok! Sen başaracaksın!”</p></div><span class="star">★</span></div>
+ <div class="section-title" style="margin-top:22px"><h2>Derslerdeki Gelişimin</h2><span>📈</span></div>
+ <div class="card" id="previewSubjects"></div><div class="card"><b>📌 Günlük soru sayacın</b><p class="muted">Çözdüğün her sorudan sonra sayacı güncelle.</p><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button class="back" onclick="changeQuestions(-10)">−10</button><strong id="questionCount" style="font-size:30px">0</strong><button class="primary" style="width:auto;margin:0" onclick="changeQuestions(10)">+10 soru</button></div><p class="muted">Sayı yalnızca bu telefonda saklanır.</p></div>
+</section>
+<section id="lessons" class="page">
+ <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>📚 Derslerim</h2></div><p class="muted">5, 6, 7 ve 8. sınıf ders altyapısı için başlangıç ekranı. Konu içerikleri sonraki geliştirme aşamasında eklenecek.</p>
+ <div class="filters"><button class="filter active" onclick="filterSubjects('Tümü',this)">Tüm Dersler</button><button class="filter" onclick="filterSubjects('Türkçe',this)">Türkçe</button><button class="filter" onclick="filterSubjects('Matematik',this)">Matematik</button><button class="filter" onclick="filterSubjects('Fen Bilimleri',this)">Fen</button><button class="filter" onclick="filterSubjects('Sosyal Bilgiler',this)">Sosyal</button></div>
+ <div id="allSubjects"></div>
+</section>
+<section id="plan" class="page">
+ <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>🗓️ Akıllı Çalışma Planım</h2></div>
+ <div class="card"><div class="week" id="week"></div><div id="tasks">
+ <div class="task"><span class="check off">✓</span><label>Matematik – Günün konusu<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
+ <div class="task"><span class="check off">✓</span><label>Türkçe – Paragraf<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
+ <div class="task"><span class="check off">✓</span><label>Fen – Madde ve Özellikleri<small>20 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
+ <div class="task"><span class="check off">✓</span><label>Deneme Sınavı<small>40 dk</small></label><input type="checkbox" onchange="updateTasks()"></div>
+ </div><div class="notice"><span>⭐</span><div id="taskMessage">Bugünkü görevlerinden birini tamamlayarak başla!</div></div><div class="count" id="taskCount">Tamamlanan görev: 0 / 4</div></div>
+</section>
+<section id="stats" class="page">
+ <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>📈 Deneme Analizi</h2></div>
+ <div class="card"><h3>📊 Deneme sonuçların</h3><p>Henüz deneme sonucu eklenmedi. Gerçek sonuçlarını girdiğinde netlerini ve ders bazlı gelişimini burada takip edeceksin.</p><p class="muted">Bu sürümde örnek başarı yüzdeleri gösterilmez; böylece gerçek olmayan sonuçlar başarı verisi gibi görünmez.</p><button class="primary" onclick="showPage('lessons')">Derslerime git</button></div>
+</section>
+<section id="coach" class="page">
+ <button class="back" onclick="showPage('home')">← Ana Sayfa</button><div class="section-title"><h2>🤖 Yapay Zekâ Koçum</h2></div>
+ <div class="card"><div class="hello" style="margin:0 0 10px"><div class="mascot" style="width:76px;height:82px;font-size:52px">🧑🏻‍🎓</div><b>Koçun DİL burada! 🌟</b></div><p class="muted">Ön izleme modu: Bu sohbet henüz gerçek yapay zekâya bağlı değil. Şimdilik örnek yönlendirmeler sunar.</p><div class="chatbox" id="chat"><div class="bubble bot">Merhaba şampiyon! 💪 Hangi derste destek istersin? Birlikte çalışma planı yapabiliriz.</div></div><div class="chatrow"><input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()" aria-label="Gönder">➤</button></div></div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Ana Sayfa</button>
+ <button data-page="plan" onclick="showPage('plan')"><span>🎯</span>Hedefler</button>
+ <button data-page="lessons" onclick="showPage('lessons')"><span>📚</span>Dersler</button>
+ <button data-page="stats" onclick="showPage('stats')"><span>📊</span>Analiz</button>
+ <button data-page="coach" onclick="showPage('coach')"><span>🧠</span>Koçum</button>
+</nav>
+</div>
+<script>
+const subjects=[['📖','Türkçe',0,'#ff526c'],['🧮','Matematik',0,'#0878ed'],['🧪','Fen Bilimleri',0,'#28b94e'],['🏛️','T.C. İnkılap Tarihi',0,'#ff8b18'],['🕌','Din Kültürü',0,'#9b48ef'],['🇬🇧','İngilizce',0,'#08b9d4'],['🌍','Sosyal Bilgiler',0,'#e18a22']];
+const STORE='dilkoc-mvp-v2';
+let state={date:new Date().toISOString().slice(0,10),questions:0,goal:100,tasks:[false,false,false,false]};
+function loadState(){try{const v=JSON.parse(localStorage.getItem(STORE)||'null');if(v&&v.date===state.date)state={...state,...v};}catch(e){}}
+function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+function subjectHTML(list=subjects){return list.map(s=>`<div class="subject-row"><div class="subject-ico" style="background:${s[3]}20">${s[0]}</div><div class="subject-info"><b>${s[1]}</b><div class="mini"><i style="width:${s[2]}%;background:${s[3]}"></i></div></div><span class="pct">${s[2]?'%'+s[2]:'Yeni'}</span></div>`).join('')}
+function renderSubjects(){document.getElementById('previewSubjects').innerHTML=subjectHTML();renderLessonList(subjects)}
+function renderLessonList(list){document.getElementById('allSubjects').innerHTML=list.map(s=>`<div class="subject-card" style="background:linear-gradient(110deg,${s[3]},${s[3]}cc)"><span class="bigico">${s[0]}</span><div><b>${s[1]}</b><strong>Konuları aç</strong></div><span class="arrow">➜</span></div>`).join('')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function filterSubjects(name,btn){document.querySelectorAll('#lessons .filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderLessonList(name==='Tümü'?subjects:subjects.filter(s=>s[1]===name||(name==='Sosyal Bilgiler'&&s[1]==='T.C. İnkılap Tarihi')))}
+function renderTasks(){const inputs=[...document.querySelectorAll('#tasks input')];inputs.forEach((el,i)=>{el.checked=!!state.tasks[i];el.closest('.task').querySelector('.check').classList.toggle('off',!el.checked)});const n=state.tasks.filter(Boolean).length;document.getElementById('taskCount').textContent=`Tamamlanan görev: ${n} / ${inputs.length}`;document.getElementById('taskMessage').textContent=n===inputs.length?'Tüm görevlerini tamamladın! Muhteşemsin! 🎉':`Bugün ${n} görevini tamamladın. Bir sonraki küçük adımını seç!`}
+function updateTasks(){state.tasks=[...document.querySelectorAll('#tasks input')].map(x=>x.checked);saveState();renderTasks()}
+function renderGoal(){const pct=Math.min(100,Math.round(state.questions/state.goal*100));document.getElementById('goalNum').innerHTML=`${state.questions} / ${state.goal} <em>Soru</em>`;document.getElementById('goalBar').style.width=pct+'%';document.getElementById('goalPercent').textContent='%'+pct;document.getElementById('questionCount').textContent=state.questions}
+function changeQuestions(n){state.questions=Math.max(0,state.questions+n);saveState();renderGoal()}
+function sendChat(){const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;const chat=document.getElementById('chat');const mine=document.createElement('div');mine.className='bubble me';mine.textContent=v;chat.appendChild(mine);let a='Önce küçük bir hedef belirleyelim: 20 dakika çalış, ardından 5 dakika mola ver. Hangi dersle başlayacağını seçebilirsin.';if(/matematik|geometri/i.test(v))a='Matematikte hangi konuda zorlanıyorsun? Problemler, geometri, çarpanlar veya cebirden birini seçelim.';else if(/motivasyon|yoruldum/i.test(v))a='Yorulmak normal. Bugün yalnızca 10 dakikalık bir çalışma hedefi koyalım. Başlamak büyük adımdır! 🌈';else if(/program|plan/i.test(v))a='Örnek plan: 20 dakika Matematik, 20 dakika Türkçe, 20 dakika Fen ve aralarda kısa molalar. Programını sınıfına ve ihtiyaçlarına göre kişiselleştireceğiz.';const bot=document.createElement('div');bot.className='bubble bot';bot.textContent=a;chat.appendChild(bot);input.value='';chat.scrollTop=chat.scrollHeight}
+const days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];const now=new Date();const monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));document.getElementById('week').innerHTML=days.map((d,i)=>{const dt=new Date(monday);dt.setDate(monday.getDate()+i);return `<div class="day">${d}<button class="${dt.toDateString()===now.toDateString()?'active':''}" type="button">${dt.getDate()}</button></div>`}).join('');
+loadState();renderSubjects();renderTasks();renderGoal();
+</script>
+
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+
+</body>
+</html>
