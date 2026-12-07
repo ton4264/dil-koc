@@ -3,31 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#063c9c">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<meta name="theme-color" content="#0756c9">
 <title>DİL-KOÇ | Başarı Senin Elinde!</title>
 <style>
-:root{--navy:#073b96;--blue:#087cf0;--cyan:#14c9ef;--ink:#102c70;--muted:#66779e;--line:#e5eaff;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,#1268d8 0,#062d80 55%,#041e5e 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh}
-button,input,select{font:inherit}.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:linear-gradient(180deg,#0874d9 0,#e9f2ff 36%,#f5f7ff 100%);position:relative;padding-bottom:92px;overflow:hidden;box-shadow:0 0 45px #00194c66}
-header{position:relative;color:#fff;padding:22px 20px 20px;background:linear-gradient(145deg,#052d83 0%,#0758c8 52%,#12bce9 100%);border-radius:0 0 34px 34px;overflow:hidden}
-header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none}header:before{width:240px;height:240px;background:#22d5ff20;right:-95px;top:55px}header:after{width:130px;height:130px;background:#fff1;left:-65px;top:145px}
-.top,.brand,.hello,.hero-row,.goal-head,.section-title,.tile,.subject-row,.nav button{display:flex;align-items:center}.top{justify-content:space-between;position:relative;z-index:1}.brand{gap:8px;font-weight:950;font-size:29px;letter-spacing:-1px;text-shadow:0 3px 8px #001c65}.cap{font-size:36px;filter:drop-shadow(0 4px 3px #00194c66)}.brand small{display:block;font-size:12px;letter-spacing:.2px;font-weight:700;margin-top:0;color:#fff4b4}
-.top-actions{display:flex;align-items:center;gap:8px}
-.bell,.profile-pill{border:0;background:#ffffff24;color:#fff;border-radius:15px;height:42px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.bell{width:42px;font-size:20px}
-.profile-pill{padding:0 12px;gap:6px;font-size:12px;font-weight:850;backdrop-filter:blur(4px)}
-.hello{position:relative;z-index:1;gap:12px;margin:18px 0 14px}.mascot{width:96px;height:108px;border-radius:48% 48% 36% 36%;display:grid;place-items:center;font-size:68px;background:linear-gradient(145deg,#ffe0bd,#ffad73);border:4px solid #fff;box-shadow:0 8px 16px #002c8055;flex:none;cursor:pointer}.speech{background:#fff;color:#112b6a;border-radius:22px 22px 22px 5px;padding:13px 15px;font-size:16px;font-weight:850;line-height:1.3;box-shadow:0 7px 16px #002c8030;flex:1}.speech small{display:block;color:#4261a0;font-size:12px;font-weight:650;margin-top:5px}
-.grade-tag{display:inline-block;background:#e6f0ff;color:#0758c8;font-size:11px;font-weight:850;padding:2px 8px;border-radius:99px;margin-bottom:4px}
-.goal{position:relative;z-index:1;background:#fff;color:var(--ink);border-radius:24px;padding:17px 18px;box-shadow:0 8px 22px #002d7840}.goal-head{justify-content:space-between;gap:8px;font-weight:850}.goal-left{display:flex;align-items:center;gap:10px}.target{font-size:37px}.goal-label{font-size:17px}.goal-number{font-size:25px;font-weight:950;color:#14377e;white-space:nowrap}.goal-number em{font-style:normal;color:#673ce5;font-size:16px}.bar{height:13px;background:#dce4ff;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;width:0%;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff6500,#ffb000);transition:width .25s ease}.goal-foot{display:flex;justify-content:space-between;font-size:12px;color:#63739c;margin-top:6px}
-main{padding:18px 17px}.page{display:none}.page.active{display:block}.section-title{justify-content:space-between;margin:6px 2px 13px}.section-title h2{font-size:20px;margin:0;font-weight:900;color:#122e76}.section-title span{font-size:21px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{border:0;border-radius:23px;min-height:140px;padding:16px 14px;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff;text-align:left;box-shadow:0 7px 0 #092e7b22,0 10px 18px #183c8730;cursor:pointer;position:relative;overflow:hidden}.tile:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#ffffff18;right:-32px;top:-35px}.tile .ico{font-size:38px;margin-bottom:8px;filter:drop-shadow(0 3px 3px #002b6b55)}.tile b{font-size:17px;line-height:1.15}.tile small{font-size:13px;margin-top:5px;font-weight:650}.blue{background:linear-gradient(140deg,#0878ff,#0750d2)}.orange{background:linear-gradient(140deg,#ff9d00,#ff5a08)}.purple{background:linear-gradient(140deg,#bd42f6,#6735e8)}.teal{background:linear-gradient(140deg,#19d7b2,#009e9c)}
-.card{background:#fff;border:1px solid #e5eaff;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 5px 17px #1b438b12}.motivation{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#073b99,#075bd1);color:#fff;border:0}.motivation .cup{font-size:43px}.motivation b{font-size:16px}.motivation p{margin:4px 0 0;font-size:15px;font-weight:800;font-style:italic}.star{margin-left:auto;font-size:30px;color:#ffd33d}
-.subject-row{gap:10px;margin:11px 0}.subject-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none}.subject-info{flex:1;min-width:0}.subject-info b{font-size:14px}.mini{height:7px;border-radius:9px;background:#e9edff;margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;border-radius:9px;transition:width .25s ease}.pct{font-weight:900;font-size:14px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);height:79px;padding:7px 4px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid #dce5ff;box-shadow:0 -5px 20px #173e8b16;z-index:10}.nav button{border:0;background:none;flex-direction:column;justify-content:center;gap:2px;color:#64749e;font-size:10.5px;font-weight:800;min-width:50px;cursor:pointer;padding:2px}.nav button span{font-size:22px}.nav button.active{color:#075ee5}
-.back{border:0;background:#e8efff;color:#075bd5;border-radius:12px;padding:10px 13px;font-weight:850;margin:0 0 12px;cursor:pointer}.task{display:
+:root{--blue:#0756d5;--navy:#092e78;--ink:#132b62;--muted:#66799f;--bg:#eef4ff;--card:#fff;--shadow:0 8px 22px #123b7a20}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(145deg,#0756c9,#092b78 58%,#031c59);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--bg);position:relative;padding-bottom:86px;box-shadow:0 0 35px #00174670;overflow-x:hidden}
+header{padding:18px 18px 22px;color:white;background:linear-gradient(135deg,#0878ed,#073b9e 70%,#09296e);border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12;right:-70px;top:-90px}
+.brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.cap{font-size:35px}.brand h1{font-size:27px;margin:0;font-weight:900;letter-spacing:.5px}.brand small{display:block;font-size:12px;font-style:italic;opacity:.9}
+.hello{margin-top:20px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mascot{font-size:65px;filter:drop-shadow(0 4px 2px #001d5660)}.bubble{background:white;color:#102b68;border-radius:20px 20px 20px 5px;padding:13px 15px;font-weight:750;line-height:1.35;box-shadow:0 5px 15px #001e5540;flex:1}
+main{padding:15px 14px}
+.progress{background:white;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-top:-2px}
+.progressTop{display:flex;align-items:center;justify-content:space-between;gap:8px}.progressTop strong{font-size:16px}
+.target{font-size:28px;font-weight:900;color:#123a88}.target span{font-size:15px;color:#526caa}
+.bar{height:13px;background:#dce5ff;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,#ff8a00,#ffb000);border-radius:20px;transition:width .3s ease}
+.quickAdd{display:flex;gap:8px;margin-top:12px}
+.quickAdd button{flex:1;border:0;border-radius:12px;padding:9px;background:#eef4ff;color:#0756d5;font-weight:800;font-size:13px}
+.quickAdd button:active{transform:scale(.97)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{border:0;border-radius:20px;min-height:112px;padding:14px;color:white;text-align:left;box-shadow:0 6px 0 #001b4a24,0 9px 18px #153e7b20;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.tile:active{transform:scale(.98)}
+.tile .emoji{font-size:31px}.tile b{font-size:17px}.tile small{font-size:12px;opacity:.95}
+.blue{background:linear-gradient(145deg,#168aff,#0750cb)}.orange{background:linear-gradient(145deg,#ffb32d,#f06a00)}.purple{background:linear-gradient(145deg,#b64bff,#5d22c9)}.green{background:linear-gradient(145deg,#14c99c,#00876c)}
+.motivation{margin-top:14px;border-radius:18px;background:linear-gradient(110deg,#092c77,#086bd5);color:white;padding:14px;display:flex;gap:12px;align-items:center;font-weight:800}.motivation span{font-size:36px}.motivation small{display:block;font-weight:500;opacity:.9}
+.section{display:none}.section.active{display:block}.pageTitle{font-size:22px;margin:5px 2px 14px;color:#123a88}
+.panel{background:white;border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.subject{display:flex;align-items:center;gap:12px;color:white;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 5px 10px #123b7a25}.subject .ico{font-size:29px}.subject .info{flex:1}.subject b{display:block}.subject small{opacity:.9}.subject strong{font-size:20px}
+.red{background:linear-gradient(110deg,#ff697c,#e72e55)}.cyan{background:linear-gradient(110deg,#35bfff,#0874db)}.lime{background:linear-gradient(110deg,#83d943,#32a91d)}.amber{background:linear-gradient(110deg,#ffc04a,#f17b0b)}.violet{background:linear-gradient(110deg,#c15cff,#7629ce)}.teal{background:linear-gradient(110deg,#20d5d0,#078eae)}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}
+.chip{border:0;border-radius:30px;padding:9px 14px;background:#e4ecff;color:#21417f;font-weight:700;white-space:nowrap}.chip.selected{background:#0756d5;color:white}
+.task{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #edf1fa}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:#08a99d}.task .desc{flex:1;font-weight:700}.task small{display:block;color:var(--muted);font-weight:500}.task.done .desc{text-decoration:line-through;color:#8b9ab8}
+.delBtn{border:0;background:#ffeef0;color:#d93048;border-radius:10px;padding:6px 9px;font-weight:800;font-size:12px}
+.notice{background:#fff2c8;color:#79500a;border-radius:15px;padding:13px;font-weight:750;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f0f5ff;border-radius:14px;padding:12px 7px;text-align:center}.stat b{font-size:22px;color:#0756c9;display:block}.stat small{font-size:11px;color:#65789d}
+.chart{height:130px;display:flex;align-items:end;gap:12px;padding:12px 10px 0;border-bottom:2px solid #dbe5fa}.colbar{flex:1;background:linear-gradient(#28a7ff,#0756c9);border-radius:9px 9px 0 0;position:relative;min-height:8px}.colbar span{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:#64769a}
+.chatbox{height:330px;overflow-y:auto;background:#f4f7ff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:11px 13px;border-radius:16px;background:white;box-shadow:0 2px 8px #123b7a12;line-height:1.4}.msg.me{align-self:flex-end;background:#0756d5;color:white;border-bottom-right-radius:4px}.msg.bot{align-self:flex-start;border-bottom-left-radius:4px}
+.chatrow{display:flex;gap:7px;margin-top:10px}.chatrow input{min-width:0;flex:1;border:1px solid #d4def2;border-radius:24px;padding:12px 14px;font:inherit}.chatrow button,.primary{border:0;background:#0756d5;color:white;border-radius:22px;padding:11px 16px;font-weight:800}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e0e8f8;padding:8px 3px max(8px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #143a7715;z-index:5}.nav{border:0;background:none;color:#7282a5;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 7px}.nav span{font-size:22px}.nav.active{color:#0756d5}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#102b68;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #00000035;z-index:20;transition:transform .25s ease}
+.toast.show{transform:translateX(-50%) translateY(0)}
+input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer}.muted{color:var(--muted);font-size:13px}.field{width:100%;padding:11px;border:1px solid #d5e0f4;border-radius:12px;margin:6px 0 10px;font:inherit}.row{display:flex;gap:8px}.row>*{flex:1}
+@media(min-width:700px){body{padding:20px 0}.app{border-radius:28px;min-height:calc(100vh - 40px)}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div id="toast" class="toast">Kaydedildi!</div>
+
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="cap">🎓</div>
+  <div><h1>DİL-KOÇ</h1><small>Başarı Senin Elinde!</small></div>
+  <div style="margin-left:auto;font-size:24px;cursor:pointer" onclick="toast('Bugün hedefine ulaşmaya çok yakınsın! 🔔')">🔔</div>
+ </div>
+ <div class="hello">
+  <div class="mascot">🧑🏻‍🎓</div>
+  <div class="bubble" id="greeting">Merhaba Özcan!<br>Bugün hedefine bir adım daha yaklaşıyorsun!</div>
+ </div>
+</header>
+
+<main>
+<section id="home" class="section active">
+ <div class="progress">
+  <div class="progressTop">
+   <strong>🎯 Günlük Hedefin</strong>
+   <span class="target"><span id="doneCount">60</span> / <span id="goalCount">100</span> <span>Soru</span></span>
+  </div>
+  <div class="bar"><i id="progressBar"></i></div>
+  <div style="text-align:right;font-weight:800;margin-top:5px;color:#0756c9" id="percent">%60</div>
+  <div class="quickAdd">
+   <button onclick="addQuestions(10)">+10 Soru</button>
+   <button onclick="addQuestions(20)">+20 Soru</button>
+   <button onclick="resetQuestions()">Sıfırla</button>
+  </div>
+ </div>
+
+ <div class="tiles">
+  <button class="tile blue" onclick="show('plan')"><span class="emoji">🗓️</span><b>Çalışma Planım</b><small>Bugünün Görevleri ›</small></button>
+  <button class="tile orange" onclick="show('coach')"><span class="emoji">🧠</span><b>Yapay Zekâ Koçum</b><small>Bana Danış ›</small></button>
+  <button class="tile purple" onclick="show('lessons')"><span class="emoji">📖</span><b>Derslerim</b><small>Tüm Konular ›</small></button>
+  <button class="tile green" onclick="show('stats')"><span class="emoji">📊</span><b>Başarı Grafiğim</b><small>Gelişimimi İzle ›</small></button>
+ </div>
+
+ <div class="motivation"><span>🏆</span><div>Haftanın Motivasyonu<small>“Pes etmek yok! Sen başaracaksın!”</small></div>⭐</div>
+</section>
+
+<section id="lessons" class="section">
+ <h2 class="pageTitle">📚 Derslerim</h2>
+ <div class="tabs" id="lessonTabs">
+  <button class="chip selected" onclick="filterLessons('all',this)">Tüm Dersler</button>
+  <button class="chip" onclick="filterLessons('turkce',this)">Türkçe</button>
+  <button class="chip" onclick="filterLessons('mat',this)">Matematik</button>
+  <button class="chip" onclick="filterLessons('fen',this)">Fen</button>
+ </div>
+ <div id="lessonList">
+  <div class="subject red" data-cat="turkce"><span class="ico">📕</span><div class="info"><b>Türkçe</b><small>Paragraf ve dil bilgisi</small></div><strong>%85</strong></div>
+  <div class="subject cyan" data-cat="mat"><span class="ico">🧮</span><div class="info"><b>Matematik</b><small>Problemler ve geometri</small></div><strong>%78</strong></div>
+  <div class="subject lime" data-cat="fen"><span class="ico">🧪</span><div class="info"><b>Fen Bilimleri</b><small>Madde ve özellikleri</small></div><strong>%72</strong></div>
+  <div class="subject amber" data-cat="sozel"><span class="ico">🏛️</span><div class="info"><b>T.C. İnkılap Tarihi</b><small>Konu tekrarları</small></div><strong>%80</strong></div>
+  <div class="subject violet" data-cat="sozel"><span class="ico">🕌</span><div class="info"><b>Din Kültürü</b><small>Ünite çalışmaları</small></div><strong>%88</strong></div>
+  <div class="subject teal" data-cat="dil"><span class="ico">🇬🇧</span><div class="info"><b>İngilizce</b><small>Kelime ve okuma</small></div><strong>%76</strong></div>
+ </div>
+ <p class="muted">Ders başarıları örnek veridir. Kendi sonuçlarına göre düzenleyebilirsin.</p>
+</section>
+
+<section id="plan" class="section">
+ <h2 class="pageTitle">🗓️ Akıllı Çalışma Planım</h2>
+ <div class="panel">
+  <b>Haftalık plan</b>
+  <p class="muted">Gün seç ve görevlerini tamamladıkça işaretle.</p>
+  <div class="tabs" id="dayTabs">
+   <button class="chip" onclick="selectDay('Pzt',this)">Pzt</button>
+   <button class="chip" onclick="selectDay('Sal',this)">Sal</button>
+   <button class="chip selected" onclick="selectDay('Çar',this)">Çar</button>
+   <button class="chip" onclick="selectDay('Per',this)">Per</button>
+   <button class="chip" onclick="selectDay('Cum',this)">Cum</button>
+   <button class="chip" onclick="selectDay('Cmt',this)">Cmt</button>
+  </div>
+  <div id="tasks"></div>
+  <div class="notice" id="taskNotice">⭐ Görevlerini tamamlayarak ilerle!</div>
+ </div>
+
+ <div class="panel">
+  <b>➕ Seçili güne görev ekle</b>
+  <input id="newTask" class="field" placeholder="Örn. İngilizce kelime tekrarı">
+  <div class="row">
+   <input id="newTime" class="field" type="number" min="5" value="20" aria-label="Dakika">
+   <button class="primary" onclick="addTask()">Görev ekle</button>
+  </div>
+ </div>
+</section>
+
+<section id="stats" class="section">
+ <h2 class="pageTitle">📊 Deneme Analizi</h2>
+ <div class="panel">
+  <div class="stats">
+   <div class="stat"><b>%78</b><small>Başarı oranı</small></div>
+   <div class="stat"><b>34</b><small>Doğru</small></div>
+   <div class="stat"><b>6</b><small>Yanlış</small></div>
+  </div>
+  <p><b>Ders Bazlı Performans</b></p>
+  <p>🟣 Türkçe <b style="float:right">%88</b></p><div class="bar"><i style="width:88%;background:#8a43df"></i></div>
+  <p>🔴 Matematik <b style="float:right">%82</b></p><div class="bar"><i style="width:82%;background:#f04b42"></i></div>
+  <p>🟢 Fen Bilimleri <b style="float:right">%80</b></p><div class="bar"><i style="width:80%;background:#e9a400"></i></div>
+  <div class="notice">🏅 En çok hata yaptığın konu: Paragraf</div>
+ </div>
+ <div class="panel">
+  <b>Başarı grafiğin</b>
+  <div class="chart">
+   <div class="colbar" style="height:48%"><span>1</span></div>
+   <div class="colbar" style="height:62%"><span>2</span></div>
+   <div class="colbar" style="height:55%"><span>3</span></div>
+   <div class="colbar" style="height:78%"><span>4</span></div>
+   <div class="colbar" style="height:88%"><span>5</span></div>
+  </div>
+  <p class="muted" style="margin-top:28px">Örnek gelişim grafiği</p>
+ </div>
+</section>
+
+<section id="coach" class="section">
+ <h2 class="pageTitle">🧠 Yapay Zekâ Koçum</h2>
+ <div class="panel">
+  <div class="chatbox" id="chat">
+   <div class="msg bot">Merhaba Özcan! 👋 Bugünkü performansın harika. Hangi konuda destek istersin?</div>
+   <div class="msg bot">Bir ders seçebilir, çalışma planı isteyebilir veya motivasyon alabilirsin. 💪</div>
+  </div>
+  <div class="chatrow">
+   <input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter')sendMsg()">
+   <button onclick="sendMsg()">➤</button>
+  </div>
+ </div>
+ <p class="muted">Not: Bu sürüm çevrimdışı çalışan akıllı koç yanıtları verir.</p>
+</section>
+
+<section id="profile" class="section">
+ <h2 class="pageTitle">👤 Profilim</h2>
+ <div class="panel">
+  <div style="font-size:48px;text-align:center">🧑🏻‍🎓</div>
+  <label>Öğrenci adı</label>
+  <input class="field" id="studentName" value="Özcan">
+  <label>Günlük soru hedefi</label>
+  <input class="field" id="goalInput" type="number" min="1" max="1000" value="100">
+  <button class="primary" onclick="saveProfile()">Bilgileri kaydet</button>
+ </div>
+ <div class="panel"><b>🏅 Rozetlerim</b><p>⭐ İlk Adım　🏆 Hedef Avcısı　🔥 İstikrar</p></div>
+ <p class="muted">Bilgilerin bu cihazda kalıcı olarak saklanır.</p>
+</section>
+</main>
+
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="show('home')"><span>⌂</span>Ana Sayfa</button>
+ <button class="nav" data-page="plan" onclick="show('plan')"><span>◎</span>Hedefler</button>
+ <button class="nav" data-page="lessons" onclick="show('lessons')"><span>▦</span>Dersler</button>
+ <button class="nav" data-page="stats" onclick="show('stats')"><span>🏆</span>Rozetler</button>
+ <button class="nav" data-page="profile" onclick="show('profile')"><span>♙</span>Profil</button>
+</nav>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let currentDay='Çar';
+let state={
+ name:'Özcan',
+ goal:100,
+ done:60,
+ tasksByDay:{
+  Pzt:[{text:'Türkçe – Sözcükte Anlam',time:'20 dk',checked:true},{text:'Matematik – Çarpanlar',time:'25 dk',checked:false}],
+  Sal:[{text:'Fen – Mevsimler ve İklim',time:'20 dk',checked:true},{text:'İngilizce – Kelime Ezberi',time:'15 dk',checked:false}],
+  Çar:[
+   {text:'Matematik – Geometri',time:'20 dk',checked:true},
+   {text:'Türkçe – Paragraf',time:'20 dk',checked:true},
+   {text:'Fen – Madde ve Özellikleri',time:'20 dk',checked:false},
+   {text:'Deneme Sınavı',time:'40 dk',checked:false}
+  ],
+  Per:[{text:'İnkılap Tarihi – Tekrar',time:'20 dk',checked:false},{text:'Matematik – Yeni Nesil Soru',time:'30 dk',checked:false}],
+  Cum:[{text:'Paragraf Denemesi',time:'25 dk',checked:false},{text:'Haftalık Genel Tekrar',time:'30 dk',checked:false}],
+  Cmt:[{text:'Genel Deneme Sınavı',time:'80 dk',checked:false}]
+ }
+};
+
+function toast(msg){
+ const t=$('toast');
+ t.textContent=msg;
+ t.classList.add('show');
+ clearTimeout(window._tt);
+ window._tt=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgressUI(){
+ const pct=Math.min(100,Math.round((state.done/state.goal)*100));
+ $('doneCount').textContent=state.done;
+ $('goalCount').textContent=state.goal;
+ $('percent').textContent='%'+pct;
+ $('progressBar').style.width=pct+'%';
+}
+
+function addQuestions(n){
+ state.done+=n;
+ updateProgressUI();
+ saveAll();
+ toast('+'+n+' soru eklendi! Süpersin 🔥');
+}
+
+function resetQuestions(){
+ state.done=0;
+ updateProgressUI();
+ saveAll();
+ toast('Günlük sayaç sıfırlandı.');
+}
+
+function selectDay(day,btn){
+ currentDay=day;
+ document.querySelectorAll('#dayTabs .chip').forEach(c=>c.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ renderTasks();
+}
+
+function renderTasks(){
+ const list=state.tasksByDay[currentDay]||[];
+ const box=$('tasks');
+ box.innerHTML='';
+ list.forEach((item,idx)=>{
+  const label=document.createElement('label');
+  label.className='task'+(item.checked?' done':'');
+  const cb=document.createElement('input');
+  cb.type='checkbox';
+  cb.checked=item.checked;
+  cb.onchange=()=>{
+   item.checked=cb.checked;
+   renderTasks();
+   saveAll();
+  };
+  const desc=document.createElement('span');
+  desc.className='desc';
+  desc.append(document.createTextNode(item.text));
+  const sm=document.createElement('small');
+  sm.textContent=item.time;
+  desc.append(sm);
+  const del=document.createElement('button');
+  del.className='delBtn';
+  del.textContent='Sil';
+  del.onclick=(e)=>{
+   e.preventDefault();
+   list.splice(idx,1);
+   renderTasks();
+   saveAll();
+  };
+  label.append(cb,desc,del);
+  box.append(label);
+ });
+ const done=list.filter(x=>x.checked).length;
+ $('taskNotice').textContent=list.length===0
+  ?'📌 Bu gün için henüz görev eklenmemiş.'
+  :(done===list.length
+   ?'🌟 Harika! '+currentDay+' gününün bütün görevlerini tamamladın!'
+   :'⭐ '+currentDay+' günü '+done+' / '+list.length+' görevi tamamladın!');
+}
+
+function addTask(){
+ const name=$('newTask').value.trim();
+ const mins=Math.max(5,Number($('newTime').value)||20);
+ if(!name)return;
+ if(!state.tasksByDay[currentDay])state.tasksByDay[currentDay]=[];
+ state.tasksByDay[currentDay].push({text:name,time:mins+' dk',checked:false});
+ $('newTask').value='';
+ renderTasks();
+ saveAll();
+ toast('Görev eklendi ✓');
+}
+
+function filterLessons(cat,btn){
+ document.querySelectorAll('#lessonTabs .chip').forEach(c=>c.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ document.querySelectorAll('#lessonList .subject').forEach(el=>{
+  el.style.display=(cat==='all'||el.dataset.cat===cat)?'flex':'none';
+ });
+}
+
+function escapeHtml(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function applyProfileUI(){
+ $('studentName').value=state.name;
+ $('goalInput').value=state.goal;
+ $('greeting').innerHTML='Merhaba '+escapeHtml(state.name)+'!<br>Bugün hedefine bir adım daha yaklaşıyorsun!';
+ updateProgressUI();
+}
+
+function saveProfile(){
+ state.name=$('studentName').value.trim()||'Öğrenci';
+ state.goal=Math.max(1,Number($('goalInput').value)||100);
+ applyProfileUI();
+ saveAll();
+ toast('Profil bilgilerin kaydedildi! 🎉');
+}
+
+function saveAll(){
+ localStorage.setItem('dilkoc_v2',JSON.stringify(state));
+}
+
+function loadAll(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('dilkoc_v2'));
+  if(saved){
+   state={...state,...saved,tasksByDay:{...state.tasksByDay,...(saved.tasksByDay||{})}};
+  }
+ }catch(e){}
+ applyProfileUI();
+ renderTasks();
+}
+
+function sendMsg(){
+ const input=$('chatInput'),txt=input.value.trim();
+ if(!txt)return;
+ const chat=$('chat'),mine=document.createElement('div');
+ mine.className='msg me';
+ mine.textContent=txt;
+ chat.append(mine);
+ input.value='';
+
+ let answer='Güzel bir soru '+state.name+'! Önce küçük bir hedef belirleyelim. 20 dakika odaklan, ardından 5 dakika mola ver. İstersen hangi derste zorlandığını yaz, sana özel öneri hazırlayayım. 💪';
+ const t=txt.toLocaleLowerCase('tr');
+ if(t.includes('matematik'))answer='Matematikte önce konunun temel örneklerini çöz, sonra kolaydan zora 10 soru dene. Yanlışlarını mutlaka incele. 🧮';
+ else if(t.includes('paragraf')||t.includes('türkçe'))answer='Her gün 15-20 dakika paragraf çalış. Önce soru kökünü oku, sonra metindeki ana düşünceyi bul. 📖';
+ else if(t.includes('fen'))answer='Fen Bilimlerinde deney ve görsel yorumlama sorularına ağırlık ver. Konu özetini çıkarıp 15 soru çöz. 🧪';
+ else if(t.includes('motivasyon')||t.includes('yoruldum')||t.includes('sıkıldım'))answer='Unutma '+state.name+', başarı küçük adımların toplamıdır. Şimdi sadece 10 dakika çalışmaya başla. Gerisi gelecek! ⭐';
+ else if(t.includes('plan'))answer='Bugün için önerim: 20 dk Matematik, 20 dk Türkçe, 20 dk Fen ve sonunda 10 dk tekrar. Aralarda kısa molalar ver. 🗓️';
+
+ setTimeout(()=>{
+  const b=document.createElement('div');
+  b.className='msg bot';
+  b.textContent=answer;
+  chat.append(b);
+  chat.scrollTop=chat.scrollHeight;
+ },250);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+loadAll();
+</script>
+</body>
+</html>
