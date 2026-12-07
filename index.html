@@ -32,7 +32,10 @@ main{padding:15px 14px}
 .motivation{margin-top:14px;border-radius:18px;background:linear-gradient(110deg,#092c77,#086bd5);color:white;padding:14px;display:flex;gap:12px;align-items:center;font-weight:800}.motivation span{font-size:36px}.motivation small{display:block;font-weight:500;opacity:.9}
 .section{display:none}.section.active{display:block}.pageTitle{font-size:22px;margin:5px 2px 14px;color:#123a88}
 .panel{background:white;border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
-.subject{display:flex;align-items:center;gap:12px;color:white;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 5px 10px #123b7a25}.subject .ico{font-size:29px}.subject .info{flex:1}.subject b{display:block}.subject small{opacity:.9}.subject strong{font-size:20px}
+.subject{width:100%;border:0;text-align:left;display:flex;align-items:center;gap:12px;color:white;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 5px 10px #123b7a25;transition:transform .12s,box-shadow .12s}
+.subject:active{transform:scale(.985)}
+.subject.activeLesson{outline:3px solid #102b68;box-shadow:0 8px 18px #123b7a40}
+.subject .ico{font-size:29px}.subject .info{flex:1}.subject b{display:block;font-size:16px}.subject small{opacity:.92;display:block;margin-top:2px}.subject strong{font-size:20px}
 .red{background:linear-gradient(110deg,#ff697c,#e72e55)}.cyan{background:linear-gradient(110deg,#35bfff,#0874db)}.lime{background:linear-gradient(110deg,#83d943,#32a91d)}.amber{background:linear-gradient(110deg,#ffc04a,#f17b0b)}.violet{background:linear-gradient(110deg,#c15cff,#7629ce)}.teal{background:linear-gradient(110deg,#20d5d0,#078eae)}
 .tabs{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}
 .chip{border:0;border-radius:30px;padding:9px 14px;background:#e4ecff;color:#21417f;font-weight:700;white-space:nowrap}.chip.selected{background:#0756d5;color:white}
@@ -150,7 +153,7 @@ input,select,button{font-family:inherit}button{touch-action:manipulation;cursor:
 </section>
 
 <section id="lessons" class="section">
- <h2 class="pageTitle">📚 Derslerim</h2>
+ <h2 class="pageTitle">📚 Derslerim & Konular</h2>
  <div class="tabs" id="lessonTabs">
   <button type="button" class="chip selected" onclick="filterLessons('all',this)">Tüm Dersler</button>
   <button type="button" class="chip" onclick="filterLessons('turkce',this)">Türkçe</button>
@@ -159,15 +162,23 @@ input,select,button{font-family:inherit}button{touch-action:manipulation;cursor:
   <button type="button" class="chip" onclick="filterLessons('sozel',this)">Sözel</button>
   <button type="button" class="chip" onclick="filterLessons('dil',this)">İngilizce</button>
  </div>
- <div id="lessonList">
-  <div class="subject red" data-cat="turkce"><span class="ico">📕</span><div class="info"><b>Türkçe</b><small>Paragraf ve dil bilgisi</small></div><strong>%85</strong></div>
-  <div class="subject cyan" data-cat="mat"><span class="ico">🧮</span><div class="info"><b>Matematik</b><small>Problemler ve geometri</small></div><strong>%78</strong></div>
-  <div class="subject lime" data-cat="fen"><span class="ico">🧪</span><div class="info"><b>Fen Bilimleri</b><small>Madde ve özellikleri</small></div><strong>%72</strong></div>
-  <div class="subject amber" data-cat="sozel"><span class="ico">🏛️</span><div class="info"><b>T.C. İnkılap Tarihi</b><small>Konu tekrarları</small></div><strong>%80</strong></div>
-  <div class="subject violet" data-cat="sozel"><span class="ico">🕌</span><div class="info"><b>Din Kültürü</b><small>Ünite çalışmaları</small></div><strong>%88</strong></div>
-  <div class="subject teal" data-cat="dil"><span class="ico">🇬🇧</span><div class="info"><b>İngilizce</b><small>Kelime ve okuma</small></div><strong>%76</strong></div>
+ <div id="lessonList"></div>
+
+ <div class="panel" id="topicPanel" style="margin-top:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+   <div>
+    <span class="badgeTag" id="activeLessonBadge">Seçili Ders</span>
+    <h3 id="activeLessonTitle" style="margin:2px 0;color:#123a88">Türkçe Konuları</h3>
+   </div>
+   <strong id="activeLessonPct" style="font-size:20px;color:#0756c9">%0</strong>
+  </div>
+  <p class="muted" style="margin-top:4px">Tamamladığın konuları işaretle veya yeni konu ekle.</p>
+  <div id="topicList"></div>
+  <div class="row" style="margin-top:10px">
+   <input id="newTopicInput" class="field" style="margin:0" placeholder="Yeni konu ekle (ör. Fiilimsiler)">
+   <button type="button" class="primary" onclick="addTopic()">Konu Ekle</button>
+  </div>
  </div>
- <p class="muted">Ders başarıları örnek veridir. Kendi sonuçlarına göre düzenleyebilirsin.</p>
 </section>
 
 <section id="plan" class="section">
@@ -291,8 +302,61 @@ input,select,button{font-family:inherit}button{touch-action:manipulation;cursor:
 const $=id=>document.getElementById(id);
 const USERS_KEY='dilkoc_users_v1';
 const SESSION_KEY='dilkoc_session_v1';
+
+const LESSON_META=[
+ {id:'turkce',cat:'turkce',ico:'📕',name:'Türkçe',desc:'Paragraf, dil bilgisi ve sözel mantık',color:'red'},
+ {id:'mat',cat:'mat',ico:'🧮',name:'Matematik',desc:'Çarpanlar, üslü ifadeler ve geometri',color:'cyan'},
+ {id:'fen',cat:'fen',ico:'🧪',name:'Fen Bilimleri',desc:'Mevsimler, DNA, basınç ve madde',color:'lime'},
+ {id:'inkilap',cat:'sozel',ico:'🏛️',name:'T.C. İnkılap Tarihi',desc:'Bir Kahraman Doğuyor ve Millî Mücadele',color:'amber'},
+ {id:'din',cat:'sozel',ico:'🕌',name:'Din Kültürü',desc:'Kader inancı, zekât ve ibadetler',color:'violet'},
+ {id:'ingilizce',cat:'dil',ico:'🇬🇧',name:'İngilizce',desc:'Friendship, teen life, internet ve okuma',color:'teal'}
+];
+
 let currentDay='Çar';
+let currentFilter='all';
+let selectedLessonId='turkce';
 let activeUserKey='demo_ozcan';
+
+function createDefaultTopicsByLesson(){
+ return{
+  turkce:[
+   {title:'Sözcükte ve Söz Öbeklerinde Anlam',done:true},
+   {title:'Cümlede Anlam ve Paragraf',done:true},
+   {title:'Fiilimsiler ve Cümlenin Ögeleri',done:false},
+   {title:'Yazım Kuralları ve Noktalama',done:false}
+  ],
+  mat:[
+   {title:'Çarpanlar ve Katlar (EBOB - EKOK)',done:true},
+   {title:'Üslü İfadeler ve Kareköklü İfadeler',done:true},
+   {title:'Veri Analizi ve Olasılık',done:false},
+   {title:'Doğrusal Denklemler ve Üçgenler',done:false}
+  ],
+  fen:[
+   {title:'Mevsimlerin Oluşumu ve İklim',done:true},
+   {title:'DNA ve Genetik Kod',done:true},
+   {title:'Basınç ve Madde Endüstrisi',done:false},
+   {title:'Elektrik Yükleri ve Enerji Dönüşümleri',done:false}
+  ],
+  inkilap:[
+   {title:'Bir Kahraman Doğuyor',done:true},
+   {title:'Millî Uyanış: Bağımsızlık Yolunda',done:true},
+   {title:'Millî Bir Destan: Ya İstiklal Ya Ölüm',done:false},
+   {title:'Atatürkçülük ve Çağdaşlaşan Türkiye',done:false}
+  ],
+  din:[
+   {title:'Kader ve Kaza İnancı',done:true},
+   {title:'Zekât ve Sadaka İbadeti',done:true},
+   {title:'Din ve Hayat',done:false},
+   {title:'Hz. Muhammed’in Örnekliği',done:false}
+  ],
+  ingilizce:[
+   {title:'Unit 1: Friendship',done:true},
+   {title:'Unit 2: Teen Life & Unit 3: In the Kitchen',done:true},
+   {title:'Unit 4: On the Phone & Unit 5: The Internet',done:false},
+   {title:'Reading & Vocabulary Practice',done:false}
+  ]
+ };
+}
 
 function createDefaultState(name='Özcan',grade='8. Sınıf (LGS)'){
  return{
@@ -300,6 +364,7 @@ function createDefaultState(name='Özcan',grade='8. Sınıf (LGS)'){
   grade,
   goal:100,
   done:60,
+  topicsByLesson:createDefaultTopicsByLesson(),
   tasksByDay:{
    Pzt:[{text:'Türkçe – Sözcükte Anlam',time:'20 dk',checked:true},{text:'Matematik – Çarpanlar',time:'25 dk',checked:false}],
    Sal:[{text:'Fen – Mevsimler ve İklim',time:'20 dk',checked:true},{text:'İngilizce – Kelime Ezberi',time:'15 dk',checked:false}],
@@ -317,6 +382,134 @@ function createDefaultState(name='Özcan',grade='8. Sınıf (LGS)'){
 }
 
 let state=createDefaultState();
+
+function getLessonCompletionPct(lessonId){
+ const topics=(state.topicsByLesson&&state.topicsByLesson[lessonId])||[];
+ if(!topics.length)return 0;
+ const doneCount=topics.filter(t=>t.done).length;
+ return Math.round((doneCount/topics.length)*100);
+}
+
+function renderLessons(){
+ const listEl=$('lessonList');
+ listEl.innerHTML='';
+ const filtered=LESSON_META.filter(item=>currentFilter==='all'||item.cat===currentFilter);
+
+ if(!filtered.some(item=>item.id===selectedLessonId)&&filtered.length){
+  selectedLessonId=filtered[0].id;
+ }
+
+ filtered.forEach(item=>{
+  const pct=getLessonCompletionPct(item.id);
+  const topics=(state.topicsByLesson&&state.topicsByLesson[item.id])||[];
+  const doneCount=topics.filter(t=>t.done).length;
+
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='subject '+item.color+(item.id===selectedLessonId?' activeLesson':'');
+  btn.onclick=()=>{
+   selectedLessonId=item.id;
+   renderLessons();
+   renderTopics();
+  };
+
+  const ico=document.createElement('span');
+  ico.className='ico';
+  ico.textContent=item.ico;
+
+  const info=document.createElement('div');
+  info.className='info';
+  const b=document.createElement('b');
+  b.textContent=item.name;
+  const sm=document.createElement('small');
+  sm.textContent=item.desc+' • '+doneCount+'/'+topics.length+' konu';
+  info.append(b,sm);
+
+  const st=document.createElement('strong');
+  st.textContent='%'+pct;
+
+  btn.append(ico,info,st);
+  listEl.append(btn);
+ });
+
+ renderTopics();
+}
+
+function renderTopics(){
+ const meta=LESSON_META.find(l=>l.id===selectedLessonId)||LESSON_META[0];
+ if(!state.topicsByLesson)state.topicsByLesson=createDefaultTopicsByLesson();
+ if(!state.topicsByLesson[meta.id])state.topicsByLesson[meta.id]=[];
+ const topics=state.topicsByLesson[meta.id];
+ const pct=getLessonCompletionPct(meta.id);
+
+ $('activeLessonBadge').textContent=meta.ico+' '+meta.name;
+ $('activeLessonTitle').textContent=meta.name+' Konuları';
+ $('activeLessonPct').textContent='%'+pct;
+
+ const box=$('topicList');
+ box.innerHTML='';
+
+ if(!topics.length){
+  const empty=document.createElement('p');
+  empty.className='muted';
+  empty.textContent='Bu ders için henüz konu eklenmemiş. Aşağıdan yeni konu ekleyebilirsin.';
+  box.append(empty);
+  return;
+ }
+
+ topics.forEach((topic,idx)=>{
+  const label=document.createElement('label');
+  label.className='task'+(topic.done?' done':'');
+
+  const cb=document.createElement('input');
+  cb.type='checkbox';
+  cb.checked=Boolean(topic.done);
+  cb.onchange=()=>{
+   topic.done=cb.checked;
+   saveAll();
+   renderLessons();
+   toast(topic.done?'Konu tamamlandı! ✓':'Konu tamamlanmadı olarak işaretlendi.');
+  };
+
+  const desc=document.createElement('span');
+  desc.className='desc';
+  desc.textContent=topic.title;
+
+  const del=document.createElement('button');
+  del.type='button';
+  del.className='delBtn';
+  del.textContent='Sil';
+  del.onclick=(e)=>{
+   e.preventDefault();
+   topics.splice(idx,1);
+   saveAll();
+   renderLessons();
+  };
+
+  label.append(cb,desc,del);
+  box.append(label);
+ });
+}
+
+function addTopic(){
+ const input=$('newTopicInput');
+ const title=input.value.trim();
+ if(!title)return;
+ if(!state.topicsByLesson)state.topicsByLesson=createDefaultTopicsByLesson();
+ if(!state.topicsByLesson[selectedLessonId])state.topicsByLesson[selectedLessonId]=[];
+ state.topicsByLesson[selectedLessonId].push({title,done:false});
+ input.value='';
+ saveAll();
+ renderLessons();
+ toast('Yeni konu eklendi ✓');
+}
+
+function filterLessons(cat,btn){
+ currentFilter=cat;
+ document.querySelectorAll('#lessonTabs .chip').forEach(c=>c.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ renderLessons();
+}
 
 async function hashPassword(pw){
  if(window.crypto&&window.crypto.subtle){
@@ -348,6 +541,7 @@ function toast(msg){
 function show(id){
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
+ if(id==='lessons')renderLessons();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -527,14 +721,6 @@ function addTask(){
  toast('Görev eklendi ✓');
 }
 
-function filterLessons(cat,btn){
- document.querySelectorAll('#lessonTabs .chip').forEach(c=>c.classList.remove('selected'));
- if(btn)btn.classList.add('selected');
- document.querySelectorAll('#lessonList .subject').forEach(el=>{
-  el.style.display=(cat==='all'||el.dataset.cat===cat)?'flex':'none';
- });
-}
-
 function escapeHtml(s){
  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -578,12 +764,18 @@ function saveAll(){
 function loadSession(){
  const sessionEmail=localStorage.getItem(SESSION_KEY);
  const users=getUsers();
+ const defTopics=createDefaultTopicsByLesson();
 
  if(sessionEmail&&users[sessionEmail]){
   activeUserKey=sessionEmail;
   const base=createDefaultState(users[sessionEmail].name,users[sessionEmail].grade);
   const saved=users[sessionEmail].data||{};
-  state={...base,...saved,tasksByDay:{...base.tasksByDay,...(saved.tasksByDay||{})}};
+  state={
+   ...base,
+   ...saved,
+   topicsByLesson:{...defTopics,...(saved.topicsByLesson||{})},
+   tasksByDay:{...base.tasksByDay,...(saved.tasksByDay||{})}
+  };
   $('accountBadge').textContent='Üye Hesabı';
   $('accountEmailText').textContent=sessionEmail;
   $('authHeaderBtn').textContent='👤 '+state.name.split(' ')[0];
@@ -593,7 +785,12 @@ function loadSession(){
   try{
    const demoSaved=JSON.parse(localStorage.getItem('dilkoc_demo_v2')||localStorage.getItem('dilkoc_v2'));
    if(demoSaved){
-    state={...base,...demoSaved,tasksByDay:{...base.tasksByDay,...(demoSaved.tasksByDay||{})}};
+    state={
+     ...base,
+     ...demoSaved,
+     topicsByLesson:{...defTopics,...(demoSaved.topicsByLesson||{})},
+     tasksByDay:{...base.tasksByDay,...(demoSaved.tasksByDay||{})}
+    };
    }else{
     state=base;
    }
@@ -606,6 +803,7 @@ function loadSession(){
  }
  applyProfileUI();
  renderTasks();
+ renderLessons();
 }
 
 function sendMsg(){
