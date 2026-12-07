@@ -13,7 +13,9 @@ body{margin:0;background:linear-gradient(145deg,#0756c9,#092b78 58%,#031c59);fon
 header{padding:18px 18px 22px;color:white;background:linear-gradient(135deg,#0878ed,#073b9e 70%,#09296e);border-radius:0 0 28px 28px;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12;right:-70px;top:-90px}
 .brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}.cap{font-size:35px}.brand h1{font-size:27px;margin:0;font-weight:900;letter-spacing:.5px}.brand small{display:block;font-size:12px;font-style:italic;opacity:.9}
-.hello{margin-top:20px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mascot{font-size:65px;filter:drop-shadow(0 4px 2px #001d5660)}.bubble{background:white;color:#102b68;border-radius:20px 20px 20px 5px;padding:13px 15px;font-weight:750;line-height:1.35;box-shadow:0 5px 15px #001e5540;flex:1}
+.headerActions{margin-left:auto;display:flex;align-items:center;gap:8px;z-index:2}
+.pillBtn{border:1px solid #ffffff40;background:#ffffff1c;color:#fff;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;backdrop-filter:blur(4px)}
+.hello{margin-top:18px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mascot{font-size:62px;filter:drop-shadow(0 4px 2px #001d5660)}.bubble{background:white;color:#102b68;border-radius:20px 20px 20px 5px;padding:13px 15px;font-weight:750;line-height:1.35;box-shadow:0 5px 15px #001e5540;flex:1}
 main{padding:15px 14px}
 .progress{background:white;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-top:-2px}
 .progressTop{display:flex;align-items:center;justify-content:space-between;gap:8px}.progressTop strong{font-size:16px}
@@ -41,22 +43,79 @@ main{padding:15px 14px}
 .chart{height:130px;display:flex;align-items:end;gap:12px;padding:12px 10px 0;border-bottom:2px solid #dbe5fa}.colbar{flex:1;background:linear-gradient(#28a7ff,#0756c9);border-radius:9px 9px 0 0;position:relative;min-height:8px}.colbar span{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:#64769a}
 .chatbox{height:330px;overflow-y:auto;background:#f4f7ff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:11px 13px;border-radius:16px;background:white;box-shadow:0 2px 8px #123b7a12;line-height:1.4}.msg.me{align-self:flex-end;background:#0756d5;color:white;border-bottom-right-radius:4px}.msg.bot{align-self:flex-start;border-bottom-left-radius:4px}
 .chatrow{display:flex;gap:7px;margin-top:10px}.chatrow input{min-width:0;flex:1;border:1px solid #d4def2;border-radius:24px;padding:12px 14px;font:inherit}.chatrow button,.primary{border:0;background:#0756d5;color:white;border-radius:22px;padding:11px 16px;font-weight:800}
+.secondary{border:1px solid #c9d8f5;background:#eef4ff;color:#0756d5;border-radius:22px;padding:11px 16px;font-weight:800}
+.dangerBtn{border:1px solid #ffd1d7;background:#fff1f3;color:#c9243d;border-radius:22px;padding:11px 16px;font-weight:800}
+.authWrap{position:fixed;inset:0;background:#052263c7;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.authWrap.open{display:flex}
+.authCard{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 40px #000f3666}
+.authSwitch{display:flex;gap:8px;background:#eef4ff;padding:5px;border-radius:16px;margin-bottom:14px}
+.authSwitch button{flex:1;border:0;background:none;padding:9px;border-radius:12px;font-weight:800;color:#415b91}
+.authSwitch button.active{background:#0756d5;color:#fff}
+.badgeTag{display:inline-block;background:#e6f0ff;color:#0756d5;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:8px}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e0e8f8;padding:8px 3px max(8px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #143a7715;z-index:5}.nav{border:0;background:none;color:#7282a5;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 7px}.nav span{font-size:22px}.nav.active{color:#0756d5}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#102b68;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #00000035;z-index:20;transition:transform .25s ease}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#102b68;color:#fff;padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #00000035;z-index:40;transition:transform .25s ease}
 .toast.show{transform:translateX(-50%) translateY(0)}
-input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer}.muted{color:var(--muted);font-size:13px}.field{width:100%;padding:11px;border:1px solid #d5e0f4;border-radius:12px;margin:6px 0 10px;font:inherit}.row{display:flex;gap:8px}.row>*{flex:1}
+input,select,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer}.muted{color:var(--muted);font-size:13px}.field{width:100%;padding:11px;border:1px solid #d5e0f4;border-radius:12px;margin:6px 0 10px;font:inherit;background:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
 @media(min-width:700px){body{padding:20px 0}.app{border-radius:28px;min-height:calc(100vh - 40px)}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
 </style>
 </head>
 <body>
 <div id="toast" class="toast">Kaydedildi!</div>
 
+<!-- ÜYELİK (GİRİŞ / KAYIT) PENCERESİ -->
+<div id="authModal" class="authWrap" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="authCard">
+  <span class="badgeTag">🔐 DİL-KOÇ Üyelik</span>
+  <h2 id="authTitle" style="margin:0 0 12px;color:#123a88">Hesabına Giriş Yap</h2>
+
+  <div class="authSwitch">
+   <button type="button" id="tabLogin" class="active" onclick="switchAuthTab('login')">Giriş Yap</button>
+   <button type="button" id="tabRegister" onclick="switchAuthTab('register')">Kayıt Ol</button>
+  </div>
+
+  <form id="loginForm" onsubmit="handleLogin(event)">
+   <label>E-posta veya Kullanıcı Adı</label>
+   <input id="loginId" class="field" required placeholder="ör. ozcan veya ozcan@dilkoc.tr">
+   <label>Şifre</label>
+   <input id="loginPass" class="field" type="password" required placeholder="••••••••">
+   <div class="row" style="margin-top:4px">
+    <button type="submit" class="primary">Giriş Yap</button>
+    <button type="button" class="secondary" onclick="closeAuthModal()">Vazgeç</button>
+   </div>
+  </form>
+
+  <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+   <label>Ad Soyad</label>
+   <input id="regName" class="field" required placeholder="Örn. Özcan Yılmaz">
+   <label>E-posta</label>
+   <input id="regEmail" class="field" type="email" required placeholder="ornek@okul.edu.tr">
+   <label>Sınıf / Hedef</label>
+   <select id="regGrade" class="field">
+    <option value="8. Sınıf (LGS)">8. Sınıf (LGS)</option>
+    <option value="7. Sınıf">7. Sınıf</option>
+    <option value="6. Sınıf">6. Sınıf</option>
+    <option value="5. Sınıf">5. Sınıf</option>
+    <option value="Lise / Diğer">Lise / Diğer</option>
+   </select>
+   <label>Şifre (en az 4 karakter)</label>
+   <input id="regPass" class="field" type="password" minlength="4" required placeholder="••••••••">
+   <div class="row" style="margin-top:4px">
+    <button type="submit" class="primary">Hesap Oluştur</button>
+    <button type="button" class="secondary" onclick="closeAuthModal()">Vazgeç</button>
+   </div>
+  </form>
+ </div>
+</div>
+
 <div class="app">
 <header>
  <div class="brand">
   <div class="cap">🎓</div>
-  <div><h1>DİL-KOÇ</h1><small>Başarı Senin Elinde!</small></div>
-  <div style="margin-left:auto;font-size:24px;cursor:pointer" onclick="toast('Bugün hedefine ulaşmaya çok yakınsın! 🔔')">🔔</div>
+  <div><h1>DİL-KOÇ</h1><small id="subBrand">Başarı Senin Elinde!</small></div>
+  <div class="headerActions">
+   <button type="button" class="pillBtn" id="authHeaderBtn" onclick="openAuthModal('login')">👤 Giriş</button>
+   <div style="font-size:22px;cursor:pointer" onclick="toast('Bugün hedefine ulaşmaya çok yakınsın! 🔔')">🔔</div>
+  </div>
  </div>
  <div class="hello">
   <div class="mascot">🧑🏻‍🎓</div>
@@ -74,17 +133,17 @@ input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer
   <div class="bar"><i id="progressBar"></i></div>
   <div style="text-align:right;font-weight:800;margin-top:5px;color:#0756c9" id="percent">%60</div>
   <div class="quickAdd">
-   <button onclick="addQuestions(10)">+10 Soru</button>
-   <button onclick="addQuestions(20)">+20 Soru</button>
-   <button onclick="resetQuestions()">Sıfırla</button>
+   <button type="button" onclick="addQuestions(10)">+10 Soru</button>
+   <button type="button" onclick="addQuestions(20)">+20 Soru</button>
+   <button type="button" onclick="resetQuestions()">Sıfırla</button>
   </div>
  </div>
 
  <div class="tiles">
-  <button class="tile blue" onclick="show('plan')"><span class="emoji">🗓️</span><b>Çalışma Planım</b><small>Bugünün Görevleri ›</small></button>
-  <button class="tile orange" onclick="show('coach')"><span class="emoji">🧠</span><b>Yapay Zekâ Koçum</b><small>Bana Danış ›</small></button>
-  <button class="tile purple" onclick="show('lessons')"><span class="emoji">📖</span><b>Derslerim</b><small>Tüm Konular ›</small></button>
-  <button class="tile green" onclick="show('stats')"><span class="emoji">📊</span><b>Başarı Grafiğim</b><small>Gelişimimi İzle ›</small></button>
+  <button type="button" class="tile blue" onclick="show('plan')"><span class="emoji">🗓️</span><b>Çalışma Planım</b><small>Bugünün Görevleri ›</small></button>
+  <button type="button" class="tile orange" onclick="show('coach')"><span class="emoji">🧠</span><b>Yapay Zekâ Koçum</b><small>Bana Danış ›</small></button>
+  <button type="button" class="tile purple" onclick="show('lessons')"><span class="emoji">📖</span><b>Derslerim</b><small>Tüm Konular ›</small></button>
+  <button type="button" class="tile green" onclick="show('stats')"><span class="emoji">📊</span><b>Başarı Grafiğim</b><small>Gelişimimi İzle ›</small></button>
  </div>
 
  <div class="motivation"><span>🏆</span><div>Haftanın Motivasyonu<small>“Pes etmek yok! Sen başaracaksın!”</small></div>⭐</div>
@@ -93,10 +152,12 @@ input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer
 <section id="lessons" class="section">
  <h2 class="pageTitle">📚 Derslerim</h2>
  <div class="tabs" id="lessonTabs">
-  <button class="chip selected" onclick="filterLessons('all',this)">Tüm Dersler</button>
-  <button class="chip" onclick="filterLessons('turkce',this)">Türkçe</button>
-  <button class="chip" onclick="filterLessons('mat',this)">Matematik</button>
-  <button class="chip" onclick="filterLessons('fen',this)">Fen</button>
+  <button type="button" class="chip selected" onclick="filterLessons('all',this)">Tüm Dersler</button>
+  <button type="button" class="chip" onclick="filterLessons('turkce',this)">Türkçe</button>
+  <button type="button" class="chip" onclick="filterLessons('mat',this)">Matematik</button>
+  <button type="button" class="chip" onclick="filterLessons('fen',this)">Fen</button>
+  <button type="button" class="chip" onclick="filterLessons('sozel',this)">Sözel</button>
+  <button type="button" class="chip" onclick="filterLessons('dil',this)">İngilizce</button>
  </div>
  <div id="lessonList">
   <div class="subject red" data-cat="turkce"><span class="ico">📕</span><div class="info"><b>Türkçe</b><small>Paragraf ve dil bilgisi</small></div><strong>%85</strong></div>
@@ -115,12 +176,12 @@ input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer
   <b>Haftalık plan</b>
   <p class="muted">Gün seç ve görevlerini tamamladıkça işaretle.</p>
   <div class="tabs" id="dayTabs">
-   <button class="chip" onclick="selectDay('Pzt',this)">Pzt</button>
-   <button class="chip" onclick="selectDay('Sal',this)">Sal</button>
-   <button class="chip selected" onclick="selectDay('Çar',this)">Çar</button>
-   <button class="chip" onclick="selectDay('Per',this)">Per</button>
-   <button class="chip" onclick="selectDay('Cum',this)">Cum</button>
-   <button class="chip" onclick="selectDay('Cmt',this)">Cmt</button>
+   <button type="button" class="chip" onclick="selectDay('Pzt',this)">Pzt</button>
+   <button type="button" class="chip" onclick="selectDay('Sal',this)">Sal</button>
+   <button type="button" class="chip selected" onclick="selectDay('Çar',this)">Çar</button>
+   <button type="button" class="chip" onclick="selectDay('Per',this)">Per</button>
+   <button type="button" class="chip" onclick="selectDay('Cum',this)">Cum</button>
+   <button type="button" class="chip" onclick="selectDay('Cmt',this)">Cmt</button>
   </div>
   <div id="tasks"></div>
   <div class="notice" id="taskNotice">⭐ Görevlerini tamamlayarak ilerle!</div>
@@ -131,7 +192,7 @@ input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer
   <input id="newTask" class="field" placeholder="Örn. İngilizce kelime tekrarı">
   <div class="row">
    <input id="newTime" class="field" type="number" min="5" value="20" aria-label="Dakika">
-   <button class="primary" onclick="addTask()">Görev ekle</button>
+   <button type="button" class="primary" onclick="addTask()">Görev ekle</button>
   </div>
  </div>
 </section>
@@ -172,70 +233,215 @@ input,button{font-family:inherit}button{touch-action:manipulation;cursor:pointer
   </div>
   <div class="chatrow">
    <input id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter')sendMsg()">
-   <button onclick="sendMsg()">➤</button>
+   <button type="button" onclick="sendMsg()">➤</button>
   </div>
  </div>
  <p class="muted">Not: Bu sürüm çevrimdışı çalışan akıllı koç yanıtları verir.</p>
 </section>
 
 <section id="profile" class="section">
- <h2 class="pageTitle">👤 Profilim</h2>
+ <h2 class="pageTitle">👤 Üyelik & Profilim</h2>
+ <div class="panel" id="accountStatusCard">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+   <div>
+    <span class="badgeTag" id="accountBadge">Aktif Hesap</span>
+    <div id="accountEmailText" class="muted" style="margin-top:2px">ozcan@dilkoc.tr</div>
+   </div>
+   <div class="row" style="flex:0 0 auto">
+    <button type="button" class="secondary" onclick="openAuthModal('register')">Yeni Hesap</button>
+    <button type="button" class="secondary" onclick="openAuthModal('login')">Hesap Değiştir</button>
+   </div>
+  </div>
+ </div>
+
  <div class="panel">
   <div style="font-size:48px;text-align:center">🧑🏻‍🎓</div>
   <label>Öğrenci adı</label>
   <input class="field" id="studentName" value="Özcan">
+  <label>Sınıf / Hedef</label>
+  <select class="field" id="gradeInput">
+   <option value="8. Sınıf (LGS)">8. Sınıf (LGS)</option>
+   <option value="7. Sınıf">7. Sınıf</option>
+   <option value="6. Sınıf">6. Sınıf</option>
+   <option value="5. Sınıf">5. Sınıf</option>
+   <option value="Lise / Diğer">Lise / Diğer</option>
+  </select>
   <label>Günlük soru hedefi</label>
   <input class="field" id="goalInput" type="number" min="1" max="1000" value="100">
-  <button class="primary" onclick="saveProfile()">Bilgileri kaydet</button>
+  <div class="row">
+   <button type="button" class="primary" onclick="saveProfile()">Bilgileri kaydet</button>
+   <button type="button" class="dangerBtn" onclick="logoutAccount()">Çıkış Yap</button>
+  </div>
  </div>
  <div class="panel"><b>🏅 Rozetlerim</b><p>⭐ İlk Adım　🏆 Hedef Avcısı　🔥 İstikrar</p></div>
- <p class="muted">Bilgilerin bu cihazda kalıcı olarak saklanır.</p>
+ <p class="muted">Üyelik ve ilerleme verilerin bu cihazda hesaba özel saklanır.</p>
 </section>
 </main>
 
 <nav class="bottom">
- <button class="nav active" data-page="home" onclick="show('home')"><span>⌂</span>Ana Sayfa</button>
- <button class="nav" data-page="plan" onclick="show('plan')"><span>◎</span>Hedefler</button>
- <button class="nav" data-page="lessons" onclick="show('lessons')"><span>▦</span>Dersler</button>
- <button class="nav" data-page="stats" onclick="show('stats')"><span>🏆</span>Rozetler</button>
- <button class="nav" data-page="profile" onclick="show('profile')"><span>♙</span>Profil</button>
+ <button type="button" class="nav active" data-page="home" onclick="show('home')"><span>⌂</span>Ana Sayfa</button>
+ <button type="button" class="nav" data-page="plan" onclick="show('plan')"><span>◎</span>Hedefler</button>
+ <button type="button" class="nav" data-page="lessons" onclick="show('lessons')"><span>▦</span>Dersler</button>
+ <button type="button" class="nav" data-page="stats" onclick="show('stats')"><span>📊</span>Analiz</button>
+ <button type="button" class="nav" data-page="profile" onclick="show('profile')"><span>♙</span>Profil</button>
 </nav>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+const USERS_KEY='dilkoc_users_v1';
+const SESSION_KEY='dilkoc_session_v1';
 let currentDay='Çar';
-let state={
- name:'Özcan',
- goal:100,
- done:60,
- tasksByDay:{
-  Pzt:[{text:'Türkçe – Sözcükte Anlam',time:'20 dk',checked:true},{text:'Matematik – Çarpanlar',time:'25 dk',checked:false}],
-  Sal:[{text:'Fen – Mevsimler ve İklim',time:'20 dk',checked:true},{text:'İngilizce – Kelime Ezberi',time:'15 dk',checked:false}],
-  Çar:[
-   {text:'Matematik – Geometri',time:'20 dk',checked:true},
-   {text:'Türkçe – Paragraf',time:'20 dk',checked:true},
-   {text:'Fen – Madde ve Özellikleri',time:'20 dk',checked:false},
-   {text:'Deneme Sınavı',time:'40 dk',checked:false}
-  ],
-  Per:[{text:'İnkılap Tarihi – Tekrar',time:'20 dk',checked:false},{text:'Matematik – Yeni Nesil Soru',time:'30 dk',checked:false}],
-  Cum:[{text:'Paragraf Denemesi',time:'25 dk',checked:false},{text:'Haftalık Genel Tekrar',time:'30 dk',checked:false}],
-  Cmt:[{text:'Genel Deneme Sınavı',time:'80 dk',checked:false}]
+let activeUserKey='demo_ozcan';
+
+function createDefaultState(name='Özcan',grade='8. Sınıf (LGS)'){
+ return{
+  name,
+  grade,
+  goal:100,
+  done:60,
+  tasksByDay:{
+   Pzt:[{text:'Türkçe – Sözcükte Anlam',time:'20 dk',checked:true},{text:'Matematik – Çarpanlar',time:'25 dk',checked:false}],
+   Sal:[{text:'Fen – Mevsimler ve İklim',time:'20 dk',checked:true},{text:'İngilizce – Kelime Ezberi',time:'15 dk',checked:false}],
+   Çar:[
+    {text:'Matematik – Geometri',time:'20 dk',checked:true},
+    {text:'Türkçe – Paragraf',time:'20 dk',checked:true},
+    {text:'Fen – Madde ve Özellikleri',time:'20 dk',checked:false},
+    {text:'Deneme Sınavı',time:'40 dk',checked:false}
+   ],
+   Per:[{text:'İnkılap Tarihi – Tekrar',time:'20 dk',checked:false},{text:'Matematik – Yeni Nesil Soru',time:'30 dk',checked:false}],
+   Cum:[{text:'Paragraf Denemesi',time:'25 dk',checked:false},{text:'Haftalık Genel Tekrar',time:'30 dk',checked:false}],
+   Cmt:[{text:'Genel Deneme Sınavı',time:'80 dk',checked:false}]
+  }
+ };
+}
+
+let state=createDefaultState();
+
+async function hashPassword(pw){
+ if(window.crypto&&window.crypto.subtle){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
  }
-};
+ return 'plain:'+pw;
+}
+
+function getUsers(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(USERS_KEY));
+  return raw&&typeof raw==='object'?raw:{};
+ }catch(e){return {};}
+}
+
+function setUsers(users){
+ localStorage.setItem(USERS_KEY,JSON.stringify(users));
+}
 
 function toast(msg){
  const t=$('toast');
  t.textContent=msg;
  t.classList.add('show');
  clearTimeout(window._tt);
- window._tt=setTimeout(()=>t.classList.remove('show'),2000);
+ window._tt=setTimeout(()=>t.classList.remove('show'),2200);
 }
 
 function show(id){
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function switchAuthTab(mode){
+ const isLogin=mode==='login';
+ $('tabLogin').classList.toggle('active',isLogin);
+ $('tabRegister').classList.toggle('active',!isLogin);
+ $('loginForm').style.display=isLogin?'block':'none';
+ $('registerForm').style.display=isLogin?'none':'block';
+ $('authTitle').textContent=isLogin?'Hesabına Giriş Yap':'Yeni Üyelik Oluştur';
+}
+
+function openAuthModal(mode='login'){
+ switchAuthTab(mode);
+ $('authModal').classList.add('open');
+}
+
+function closeAuthModal(){
+ $('authModal').classList.remove('open');
+}
+
+async function handleRegister(e){
+ e.preventDefault();
+ const name=$('regName').value.trim();
+ const email=$('regEmail').value.trim().toLowerCase();
+ const grade=$('regGrade').value;
+ const pass=$('regPass').value;
+ if(!name||!email||pass.length<4){
+  toast('Lütfen tüm alanları eksiksiz doldur.');
+  return;
+ }
+ const users=getUsers();
+ if(users[email]){
+  toast('Bu e-posta ile zaten kayıtlı bir hesap var.');
+  switchAuthTab('login');
+  $('loginId').value=email;
+  return;
+ }
+ const passHash=await hashPassword(pass);
+ const initialState=createDefaultState(name,grade);
+ initialState.done=0;
+ users[email]={
+  name,
+  email,
+  grade,
+  passHash,
+  createdAt:new Date().toISOString(),
+  data:initialState
+ };
+ setUsers(users);
+ localStorage.setItem(SESSION_KEY,email);
+ loadSession();
+ closeAuthModal();
+ $('registerForm').reset();
+ toast('Hoş geldin '+name+'! Hesabın oluşturuldu 🎉');
+}
+
+async function handleLogin(e){
+ e.preventDefault();
+ const idInput=$('loginId').value.trim().toLowerCase();
+ const pass=$('loginPass').value;
+ const users=getUsers();
+
+ let matchedEmail=null;
+ if(users[idInput]){
+  matchedEmail=idInput;
+ }else{
+  matchedEmail=Object.keys(users).find(k=>{
+   const u=users[k];
+   return u.name&&u.name.toLowerCase()===idInput;
+  })||null;
+ }
+
+ if(!matchedEmail){
+  toast('Hesap bulunamadı. Kayıt olmayı deneyebilirsin.');
+  return;
+ }
+ const passHash=await hashPassword(pass);
+ if(users[matchedEmail].passHash!==passHash){
+  toast('Şifre hatalı, tekrar dene.');
+  return;
+ }
+ localStorage.setItem(SESSION_KEY,matchedEmail);
+ loadSession();
+ closeAuthModal();
+ $('loginForm').reset();
+ toast('Tekrar hoş geldin, '+state.name+'! 👋');
+}
+
+function logoutAccount(){
+ localStorage.removeItem(SESSION_KEY);
+ loadSession();
+ openAuthModal('login');
+ toast('Oturum kapatıldı.');
 }
 
 function updateProgressUI(){
@@ -289,6 +495,7 @@ function renderTasks(){
   sm.textContent=item.time;
   desc.append(sm);
   const del=document.createElement('button');
+  del.type='button';
   del.className='delBtn';
   del.textContent='Sil';
   del.onclick=(e)=>{
@@ -334,30 +541,69 @@ function escapeHtml(s){
 
 function applyProfileUI(){
  $('studentName').value=state.name;
+ $('gradeInput').value=state.grade||'8. Sınıf (LGS)';
  $('goalInput').value=state.goal;
  $('greeting').innerHTML='Merhaba '+escapeHtml(state.name)+'!<br>Bugün hedefine bir adım daha yaklaşıyorsun!';
+ $('subBrand').textContent=(state.grade||'Başarı Senin Elinde!');
  updateProgressUI();
 }
 
 function saveProfile(){
  state.name=$('studentName').value.trim()||'Öğrenci';
+ state.grade=$('gradeInput').value;
  state.goal=Math.max(1,Number($('goalInput').value)||100);
+ const users=getUsers();
+ if(activeUserKey!=='demo_ozcan'&&users[activeUserKey]){
+  users[activeUserKey].name=state.name;
+  users[activeUserKey].grade=state.grade;
+  setUsers(users);
+ }
  applyProfileUI();
  saveAll();
  toast('Profil bilgilerin kaydedildi! 🎉');
 }
 
 function saveAll(){
- localStorage.setItem('dilkoc_v2',JSON.stringify(state));
+ if(activeUserKey==='demo_ozcan'){
+  localStorage.setItem('dilkoc_demo_v2',JSON.stringify(state));
+  return;
+ }
+ const users=getUsers();
+ if(users[activeUserKey]){
+  users[activeUserKey].data=state;
+  setUsers(users);
+ }
 }
 
-function loadAll(){
- try{
-  const saved=JSON.parse(localStorage.getItem('dilkoc_v2'));
-  if(saved){
-   state={...state,...saved,tasksByDay:{...state.tasksByDay,...(saved.tasksByDay||{})}};
+function loadSession(){
+ const sessionEmail=localStorage.getItem(SESSION_KEY);
+ const users=getUsers();
+
+ if(sessionEmail&&users[sessionEmail]){
+  activeUserKey=sessionEmail;
+  const base=createDefaultState(users[sessionEmail].name,users[sessionEmail].grade);
+  const saved=users[sessionEmail].data||{};
+  state={...base,...saved,tasksByDay:{...base.tasksByDay,...(saved.tasksByDay||{})}};
+  $('accountBadge').textContent='Üye Hesabı';
+  $('accountEmailText').textContent=sessionEmail;
+  $('authHeaderBtn').textContent='👤 '+state.name.split(' ')[0];
+ }else{
+  activeUserKey='demo_ozcan';
+  const base=createDefaultState('Özcan','8. Sınıf (LGS)');
+  try{
+   const demoSaved=JSON.parse(localStorage.getItem('dilkoc_demo_v2')||localStorage.getItem('dilkoc_v2'));
+   if(demoSaved){
+    state={...base,...demoSaved,tasksByDay:{...base.tasksByDay,...(demoSaved.tasksByDay||{})}};
+   }else{
+    state=base;
+   }
+  }catch(e){
+   state=base;
   }
- }catch(e){}
+  $('accountBadge').textContent='Misafir / Hızlı Mod';
+  $('accountEmailText').textContent='Hesap oluşturarak verilerini ayrı bir üyelikte saklayabilirsin.';
+  $('authHeaderBtn').textContent='🔐 Üyelik';
+ }
  applyProfileUI();
  renderTasks();
 }
@@ -389,7 +635,7 @@ function sendMsg(){
  chat.scrollTop=chat.scrollHeight;
 }
 
-loadAll();
+loadSession();
 </script>
 </body>
 </html>
